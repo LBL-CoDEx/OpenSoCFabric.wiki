@@ -1,0 +1,1 @@
+User and reference manual for the OpenSoC fabric on-chip network generator. Updated October 2014.
