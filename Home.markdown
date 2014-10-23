@@ -89,7 +89,13 @@ While many of the above concepts that *OpenSoC Fabric*'s internal configuration 
 
 ![abstract_modules](http://socks.lbl.gov/uploads/ffard/OpenSoC/15c7380df3/abstract_modules.png)
 
-### Interoperability and Packet Format
+### Packet and Flit Format
+
+TODO: Provide a table outlining each bit field of a packet that the harness generates (makes extensions or the harness easy), and each field of a flit that the router expects.
+
+Also tell them how to extend the format if needed. I.e., how to change, add, or move fields.
+
+### Interoperability
 
 The current top-level network modules accept flits as inputs. Therefore, the test harness is responsible for generating packets, dividing them into flits with the proper format, and injecting/ejecting them to and from the network respecting credits. In upcoming releases of the *OpenSoC Fabric*, the top level modules will implement an AXI4-Lite interface~\cite{Axi} ready-valid interface to accept messages and then divide them into packets and flits in synthesizable hardware, as shown in the figure below.
 
