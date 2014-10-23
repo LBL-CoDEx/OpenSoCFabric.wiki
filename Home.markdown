@@ -67,9 +67,10 @@ This section contains a list of all parameters currently passed down to the top 
 * **numInputVCs**: This sets the number of virtual channels in each input port for the VC router. TODO: Fbfly ignores this.
 * **Topology**: Which of the available topologies is instantiated is controlled by the top-level module that the test harness instantiates. "OpenSoC_CFlatBfly" will construct a flattened butterfly whereas "OpenSoC_CMesh} will construct a CMesh.
 * **RoutingFunction**: The routing function is currently set by the top-level module when instantiating the topology. For example, "OpenSoC_CFlatFly" needs to set the parameter "rfCtor" to the "CFlatFly" topology class to the value of "CFlatBflyDOR" for dimension-order routing.
-* **Router**:
-* **Allocator**:
+* **Router**: TODO
+* **Allocator**: TODO
 
+TODO Expose routing function, router, allocator as user parameters.
 
 ### Internal Architecture
 
