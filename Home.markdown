@@ -25,7 +25,7 @@ Contact email: \farzad{opensoc email}
 ![A 2D 4x4 mesh. Every router is connected to its four neighbors.\label{figure:mesh}](http://socks.lbl.gov/uploads/ffard/OpenSoC/588225891b/mesh.png)
 ![A 2D 4x4 flattened butterfly topology. Every router is connected to every other router in the same row or column.\label{ffly}](http://socks.lbl.gov/uploads/ffard/OpenSoC/d7180eaefe/flfy.png)
 
-*OpenSoC Fabric* implements state-of-the-art wormhole flow control using pipelined routers with and without virtual channels (VCs)~\cite{VC}, and separable allocators with round-robin arbiters. In addition, a mesh and a flattened butterfly~\cite{ffly} topologies are provided that support concentration, shown in figures \ref{figure:mesh} and \ref{figure:ffly}, each with dimension-order routing (DOR). While we have plans to extend the functionality of this infrastructure, we rely on the contributions of users to make this tool more comprehensive. *OpenSoC Fabric* also includes a test harness (testbench) which generates and injects packets, and also ejects packets from the network. The test harness also defines whether compiling *OpenSoC Fabric* using Chisel will generate C++ or Verilog, as shown in figure 1.
+*OpenSoC Fabric* implements state-of-the-art wormhole flow control using pipelined input-queued routers with and without virtual channels (VCs)~\cite{VC}, and separable allocators with round-robin arbiters. In addition, a mesh and a flattened butterfly~\cite{ffly} topologies are provided that support concentration, shown in figures \ref{figure:mesh} and \ref{figure:ffly}, each with dimension-order routing (DOR). While we have plans to extend the functionality of this infrastructure, we rely on the contributions of users to make this tool more comprehensive. *OpenSoC Fabric* also includes a test harness (testbench) which generates and injects packets, and also ejects packets from the network. The test harness also defines whether compiling *OpenSoC Fabric* using Chisel will generate C++ or Verilog, as shown in figure 1.
 
 ![chisel](http://socks.lbl.gov/uploads/ffard/OpenSoC/34d689d1d3/chisel.png)
 
@@ -58,13 +58,23 @@ an use them for software simulation and hardware emulation with little effort.
 
 ### User Parameters
 
-This section contains a list of all parameters currently passed down to the top level network module (TODOFILE) when instantiated in the test harness. This section is relevant to users who want to configure the network among the existing functionality without editing code.
+TODO
+This section contains a list of all parameters currently passed down to the top level network module when instantiated in the test harness. The tool-level module is the module which instantiates a topology class and the injection/ejection queues, currently "OpenSoC_CFlatBfly" to instantiate a flattened butterfly and "OpenSoC_CMesh" for the concentrated mesh. This section is relevant to users who want to configure the network among the existing functionality without editing code.
 
-* Test
+* **TopologyDimension**: This is the dimension for the topologies that have this parameter. For example, a 1D mesh would be a single row. A 2D mesh would be a square.
+* **RoutersPerDim**: This is a Chisel vec (synthesizable vector) that should have as many elements as the topology has dimensions. Each field defines the number of routers in that dimension. For example, the first field of this vec defines the number of routers in the first dimension.
+* **Concentration**: The number of endpoints (injection and ejection queues) that connect to each router.
+* **queueDepth**: The queue size of the input buffers in each router. TODO Injection queues?
+* **numInputVCs**: This sets the number of virtual channels in each input port for the VC router. TODO: Fbfly ignores this.
+* **Topology**:
+* **Router**:
+* **Allocator**:
+
 
 ### Internal Architecture
 
 TODO: Don't forget to mention individual unit testers and how they are useful for adding functionality.
+Also mention the output registers are implemented as buffers but behave as registers.
 
 This explains each module one by one, including I/O ports and any internal (not externally visible) parameters.
 
