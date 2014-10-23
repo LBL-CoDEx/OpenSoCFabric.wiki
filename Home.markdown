@@ -22,10 +22,10 @@ Contact email: \farzad{opensoc email}
 
 ![Module hierarchy of OpenSoC Fabric. Each module's common attributes and I/O ports are defined in an abstract class. The interface between modules is standardized.\label{figure:hierarchy}](http://socks.lbl.gov/uploads/ffard/OpenSoC/fc03d634c9/hierarchy_diagram.jpg)
 
-![mesh](http://socks.lbl.gov/uploads/ffard/OpenSoC/588225891b/mesh.png)
-![flfy](http://socks.lbl.gov/uploads/ffard/OpenSoC/d7180eaefe/flfy.png)
+![A 2D 4x4 mesh. Every router is connected to its four neighbors.\label{figure:mesh}](http://socks.lbl.gov/uploads/ffard/OpenSoC/588225891b/mesh.png)
+![A 2D 4x4 flattened butterfly topology. Every router is connected to every other router in the same row or column.\label{ffly}](http://socks.lbl.gov/uploads/ffard/OpenSoC/d7180eaefe/flfy.png)
 
-*OpenSoC Fabric* implements state-of-the-art wormhole flow control using pipelined routers with and without virtual channels (VCs)~\cite{VC}, and separable allocators with round-robin arbiters. In addition, a mesh and a flattened butterfly~\cite{ffly} topology are provided, shown in figure 2? each with dimension-order routing (DOR). While we have plans to extend the functionality of this infrastructure, we rely on the contributions of users to make this tool more comprehensive. *OpenSoC Fabric* also includes a test harness (testbench) which generates and injects packets, and also ejects packets from the network. The test harness also defines whether compiling *OpenSoC Fabric* using Chisel will generate C++ or Verilog, as shown in figure 1.
+*OpenSoC Fabric* implements state-of-the-art wormhole flow control using pipelined routers with and without virtual channels (VCs)~\cite{VC}, and separable allocators with round-robin arbiters. In addition, a mesh and a flattened butterfly~\cite{ffly} topologies are provided that support concentration, shown in figures \ref{figure:mesh} and \ref{figure:ffly}, each with dimension-order routing (DOR). While we have plans to extend the functionality of this infrastructure, we rely on the contributions of users to make this tool more comprehensive. *OpenSoC Fabric* also includes a test harness (testbench) which generates and injects packets, and also ejects packets from the network. The test harness also defines whether compiling *OpenSoC Fabric* using Chisel will generate C++ or Verilog, as shown in figure 1.
 
 ![chisel](http://socks.lbl.gov/uploads/ffard/OpenSoC/34d689d1d3/chisel.png)
 
