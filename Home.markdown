@@ -66,11 +66,20 @@ This section contains a list of all parameters currently passed down to the top 
 * **queueDepth**: The queue size of the input buffers in each router. TODO Injection queues?
 * **numInputVCs**: This sets the number of virtual channels in each input port for the VC router. TODO: Fbfly ignores this.
 * **Topology**: Which of the available topologies is instantiated is controlled by the top-level module that the test harness instantiates. "OpenSoC_CFlatBfly" will construct a flattened butterfly whereas "OpenSoC_CMesh} will construct a CMesh.
-* **RoutingFunction**: The routing function is currently set by the top-level module when instantiating the topology. For example, "OpenSoC_CFlatFly" needs to set the parameter "rfCtor" to the "CFlatFly" topology class to the value of "CFlatBflyDOR" for dimension-order routing.
-* **Router**: TODO
-* **Allocator**: TODO
+* **RoutingFunction**: The routing function is currently set by the top-level module when instantiating the topology. For example, "OpenSoC_CFlatFly" needs to set the parameter "rfCtor" to the "CFlatFly" topology class to the value of "CFlatBflyDOR" for dimension-order routing. TODO This may change.
+* **Router**: TODO This may change as well.
+* **Allocator**: TODO This may change as well.
+TODO Dave of Farzad please check I understood the parameters correctly below:
+* **packetWidth**:
+* **flitWidth**: The bit width of flits. Currently no phits are supported. Therefore, all flits are transmitted over the channel in a single cycle.
+* **packetMaxLength**: The maximum number of flits a packet can consist of.
+* **packetIDWidth**: The number of bits for the packet ID field in each flit.
+* **flitIDWidth**: The number of bits for the sequence number in each flit. Flit 0 is the head flit of the packet, flit 1 is the first body flit, etc.
+* **packetTypeWidth**: The number of bits for the packet type (e.g., request and reply) field in the head flit.
+* **payloadWidth**: The number of bits that carry payload in each non-head flit.
+* **destCordDim**: The number of coordinates that make up a destination field. For a 2D network, there are two coordinates (X and Y).
 
-TODO Expose routing function, router, allocator as user parameters.
+TODO Expose routing function choice as parameter, router, allocator as user parameters.
 
 ### Internal Architecture
 
