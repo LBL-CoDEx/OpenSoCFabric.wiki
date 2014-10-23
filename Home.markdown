@@ -40,6 +40,8 @@ Then, it explains the test harness a little more for people who want to either d
 
 NOTE: You can use the text and figures below to as example statistics and explain how to get those. Explain the steps to generate them, so they can do it too as well as alternative statistics.
 
+Caption for figures: Packet latency and router utilization statistics for a 3x1 wormhole network using the functional (C++) model.
+
 ![router_utilizations](http://socks.lbl.gov/uploads/ffard/OpenSoC/e17e8ff3ee/router_utilizations.png)
 
 ![packet_latencies](http://socks.lbl.gov/uploads/ffard/OpenSoC/455c7476d2/packet_latencies.png)
@@ -47,4 +49,45 @@ NOTE: You can use the text and figures below to as example statistics and explai
 The two figures below show packet latency and router utilization statistics for a simple 3$\times$1 wormhole network using the functional (C++) model.
 Through this process we gained confidence in our ability to quickly generate both functional and RTL models,
 an use them for software simulation and hardware emulation with little effort.
+
+### User Parameters
+
+This section contains a list of all parameters currently passed down to the top level network module (TODOFILE) when instantiated in the test harness. This section is relevant to users who want to configure the network among the existing functionality without editing code.
+
+* Test
+
+### Internal Architecture
+
+TODO: Don't forget to mention individual unit testers and how they are useful for adding functionality.
+
+This explains each module one by one, including I/O ports and any internal (not externally visible) parameters.
+
+We have designed *OpenSoC Fabric* to be hierarchical, modular, and high parameterizable. As shown in Fig.~\ref{fig:opensoc-modules}, each *OpenSoC Fabric* module has a well-defined parent and set of children. For each module, there is an abstract implementation that includes the inputs, outputs, and functionality that is common to all child modules of that type. For example, the allocator abstract module defines the necessary input and output ports, as shown in Lst.~\ref{lst:abstract-allocator}. Specific allocator implementations, such as separable allocators, are defined as child modules that inherit those set of inputs and outputs, and implement the necessary functionality.
+
+Every module inside *OpenSoC Fabric* is designed to have standard interface to other modules. This makes each module replaceable so users who want to do their own design space exploration and want to design their own modules are encouraged to do so. Fig.~\ref{fig:NoC-diagram} shows another view of the module hierarchy, focusing on modularity. New modules can be individually developed and tested, and then included in the hierarchy. This is made even easier by using individual module testers already included in *OpenSoC Fabric*, such as for allocators and routing functions. Finally, module configuration is performed by a configuration module instance passed down to child modules at instantiation time. When creating new modules, users need to add their configuration parameters to the configuration module, so that user options can be properly passed down the hierarchy.
+
+
+While many of the above concepts that *OpenSoC Fabric*'s internal configuration is based on stem from object-oriented design, applying these concepts to significantly ease development while producing hardware RTL in addition to software models is a new capability. *OpenSoC Fabric* makes it easy for users to configure the network as desired through the configuration class. *OpenSoC Fabric* also makes it easy for users who want to extend the network's functionality by editing code, through providing a hierarchical and modular design, as well as individual module testers.
+
+### Interoperability and Future Plans
+
+This explains our AXI plans with the network as a bubble, has a small list of what we plan to do next, and urges again people to contribute.
+
+
+One of the key qualities of integrating different IP blocks in SoCs or other large-scale chips is interoperability and abstraction.
+To this end, following object-oriented design, \emph{OpenSoC Fabric} receives a configuration parameters object, but will otherwise
+present the same interface to external modules regardless of configuration. To this end, we will implement standardized and simple interfaces at the network endpoints. Our initial plans include developing a standardized AXI4-Lite interface~\cite{Axi}, with possible future extensions to support additional features such as coherency support. Packetization will occur within the network boundaries,
+before packets are injected into routers. Fig.~\ref{fig:axi-connectivity} illustrates this concept for an example SoC configuration, and Lst.~\ref{lst:top-level-code} shows the corresponding instantiation code in Chisel.
+
+Our current plans for future work are as follows:
+
+* *Validation*: We plan to validate *OpenSoc Fabric* against existing validated software models~\cite{Booksim} or independently produced RTL~\cite{Becker_thesis}. We also plan to verify the functionality of the software models Chisel produces against the RTL.
+
+* *Different network technologies*: In it's current form, *OpenSoC Fabric* is focused on on-chip networks. However, we're already looking to move one level higher in network hierarchy to apply *OpenSoC Fabric* to model internode communication as well as on-chip optical networks. This will help broaden the design-space exploration for future high performance computing.
+
+* *Debugging and visualization*: We also would like to create a suite of tools to more easily debug designs, visualize the network, and produce power and area estimations in the software models.
+
+* *Endpoint connectivity*: As previously stated, we are currently planning to implement the AXI4-Lite interface~\cite{Axi}
+at the network endpoints. As the list of features and use cases grows,
+we can extend the list of interfaces to include either custom or more powerful standardized interfaces.
 
