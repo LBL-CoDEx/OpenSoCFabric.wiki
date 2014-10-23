@@ -7,7 +7,7 @@ This document explains the use and the internal architecture of the *OpenSoC Fab
 
 \farzad{table of contents and figures}
 
-### Authors:
+### Authors
 
 **Farzad Fatollahi-Fard, David Donofrio, George Michelogiannakis, John Shalf**
 
@@ -40,7 +40,7 @@ This section should briefly explain how to compile it, link to chisel tutorials 
 
 It should also explain how to change the traffic pattern and injection rate, as well as how to collect statistics. Except for parameters (which are in the next section), this section contains everything a user who doesn't want to write code should know.
 
-Then, it explains the test harness a little more for people who want to either define new statistics or more importantly new traffic patterns.
+Then, it explains the test harness a little more for people who want to either define new statistics or more importantly new traffic patterns. Clarify that the harness is scala and thus not synthesizable.
 
 NOTE: You can use the text and figures below to as example statistics and explain how to get those. Explain the steps to generate them, so they can do it too as well as alternative statistics.
 
@@ -89,13 +89,13 @@ While many of the above concepts that *OpenSoC Fabric*'s internal configuration 
 
 ![abstract_modules](http://socks.lbl.gov/uploads/ffard/OpenSoC/15c7380df3/abstract_modules.png)
 
-### Interoperability and Future Plans
+### Interoperability and Packet Format
 
-This explains our AXI plans with the network as a bubble, has a small list of what we plan to do next, and urges again people to contribute.
+The current top-level network modules accept flits as inputs. Therefore, the test harness is responsible for generating packets, dividing them into flits with the proper format, and injecting/ejecting them to and from the network respecting credits. In upcoming releases of the *OpenSoC Fabric*, the top level modules will implement an AXI4-Lite interface~\cite{Axi} ready-valid interface to accept messages and then divide them into packets and flits in synthesizable hardware, as shown in the figure below.
 
 ![axi](http://socks.lbl.gov/uploads/ffard/OpenSoC/70c32e969c/axi.png)
 
-One of the key qualities of integrating different IP blocks in SoCs or other large-scale chips is interoperability and abstraction. To this end, following object-oriented design, *OpenSoC Fabric* receives a configuration parameters object, but will otherwise present the same interface to external modules regardless of configuration. To this end, we will implement standardized and simple interfaces at the network endpoints. Our initial plans include developing a standardized AXI4-Lite interface~\cite{Axi}, with possible future extensions to support additional features such as coherency support. Packetization will occur within the network boundaries, before packets are injected into routers. figure 4? illustrates this concept for an example SoC configuration, and Lst.~\ref{lst:top-level-code} shows the corresponding instantiation code in Chisel.
+### Future Plans
 
 Our current plans for future work are as follows:
 
@@ -107,7 +107,7 @@ Our current plans for future work are as follows:
 
 * *Endpoint connectivity*: As previously stated, we are currently planning to implement the AXI4-Lite interface~\cite{Axi}
 at the network endpoints. As the list of features and use cases grows,
-we can extend the list of interfaces to include either custom or more powerful standardized interfaces.
+we can extend the list of interfaces to include either custom or more powerful standardized interfaces. Also perhaps coherency support.
 
 ### License Information
 
