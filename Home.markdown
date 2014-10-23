@@ -9,7 +9,7 @@ This document explains the use and the internal architecture of the *OpenSoC Fab
 
 ### Authors:
 
-Farzad Fatollahi-Fard, David Donofrio, George Michelogiannakis, John Shalf
+*Farzad Fatollahi-Fard, David Donofrio, George Michelogiannakis, John Shalf*
 
 Lawrence Berkeley National Laboratory, 1 Cyclotron Road, Berkeley, California 94720
 
@@ -26,7 +26,9 @@ Contact email: \farzad{opensoc email}
 ![mesh](http://socks.lbl.gov/uploads/ffard/OpenSoC/588225891b/mesh.png)
 ![flfy](http://socks.lbl.gov/uploads/ffard/OpenSoC/d7180eaefe/flfy.png)
 
-*OpenSoC Fabric* implements state-of-the-art wormhole flow control using pipelined routers with and without virtual channels (VCs)~\cite{VC}, and separable allocators with round-robin arbiters. In addition, a mesh and a flattened butterfly~\cite{ffly} topology are provided, shown in figure 2? each with dimension-order routing (DOR). While we have plans to extend the functionality of this infrastructure, we rely on the contributions of users to make this tool more comprehensive. *OpenSoC Fabric* also includes a test harness (testbench) which generates and injects packets, and also ejects packets from the network. The test harness also defines whether compiling *OpenSoC Fabric* using Chisel will generate C++ or Verilog.
+*OpenSoC Fabric* implements state-of-the-art wormhole flow control using pipelined routers with and without virtual channels (VCs)~\cite{VC}, and separable allocators with round-robin arbiters. In addition, a mesh and a flattened butterfly~\cite{ffly} topology are provided, shown in figure 2? each with dimension-order routing (DOR). While we have plans to extend the functionality of this infrastructure, we rely on the contributions of users to make this tool more comprehensive. *OpenSoC Fabric* also includes a test harness (testbench) which generates and injects packets, and also ejects packets from the network. The test harness also defines whether compiling *OpenSoC Fabric* using Chisel will generate C++ or Verilog, as shown in figure 1.
+
+![chisel](http://socks.lbl.gov/uploads/ffard/OpenSoC/34d689d1d3/chisel.png)
 
 \george{Replace with section numbers}
 This manual is organized as follows: Section~\ref{section:using and compiling opensoc fabric} explains how to compile and use this infrastructure, including an overview of the test harness with emphasis on statistics and traffic patterns. Section~\ref{section:parameters} explains each parameter passed from the top-level module below the hierarchy. Section~\ref{section:internal architecture} outlines the functionality, input and output interface, as well as the structure of each module. Finally~\ref{section:interoperability and future plans} provides a brief overview of our immediate plans, especially as they relate standarized interfaces to provide to interoperability with other IP blocks in the context of designing a complete SoC.
@@ -48,6 +50,8 @@ Caption for figures: Packet latency and router utilization statistics for a 3x1 
 ![router_utilizations](http://socks.lbl.gov/uploads/ffard/OpenSoC/e17e8ff3ee/router_utilizations.png)
 
 ![packet_latencies](http://socks.lbl.gov/uploads/ffard/OpenSoC/455c7476d2/packet_latencies.png)
+
+![example_instantiation](http://socks.lbl.gov/uploads/ffard/OpenSoC/d7feaf519e/example_instantiation.png)
 
 The two figures below show packet latency and router utilization statistics for a simple 3$\times$1 wormhole network using the functional (C++) model.
 Through this process we gained confidence in our ability to quickly generate both functional and RTL models,
@@ -72,6 +76,8 @@ We have designed *OpenSoC Fabric* to be hierarchical, modular, and high paramete
 Every module inside *OpenSoC Fabric* is designed to have standard interface to other modules. This makes each module replaceable so users who want to do their own design space exploration and want to design their own modules are encouraged to do so. figure 3? shows another view of the module hierarchy, focusing on modularity. New modules can be individually developed and tested, and then included in the hierarchy. This is made even easier by using individual module testers already included in *OpenSoC Fabric*, such as for allocators and routing functions. Finally, module configuration is performed by a configuration module instance passed down to child modules at instantiation time. When creating new modules, users need to add their configuration parameters to the configuration module, so that user options can be properly passed down the hierarchy.
 
 While many of the above concepts that *OpenSoC Fabric*'s internal configuration is based on stem from object-oriented design, applying these concepts to significantly ease development while producing hardware RTL in addition to software models is a new capability. *OpenSoC Fabric* makes it easy for users to configure the network as desired through the configuration class. *OpenSoC Fabric* also makes it easy for users who want to extend the network's functionality by editing code, through providing a hierarchical and modular design, as well as individual module testers.
+
+![abstract_modules](http://socks.lbl.gov/uploads/ffard/OpenSoC/15c7380df3/abstract_modules.png)
 
 ### Interoperability and Future Plans
 
