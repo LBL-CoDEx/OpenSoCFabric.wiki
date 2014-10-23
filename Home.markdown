@@ -9,7 +9,7 @@ This document explains the use and the internal architecture of the *OpenSoC Fab
 
 ### Authors:
 
-*Farzad Fatollahi-Fard, David Donofrio, George Michelogiannakis, John Shalf*
+**Farzad Fatollahi-Fard, David Donofrio, George Michelogiannakis, John Shalf**
 
 Lawrence Berkeley National Laboratory, 1 Cyclotron Road, Berkeley, California 94720
 
@@ -18,10 +18,9 @@ Contact email: \farzad{opensoc email}
 
 ### High-Level Overview
 
-*OpenSoC Fabric* is an on-chip network generator designed be hierarchical, modular, and high parameterizable. It aims to provide a complete and powerful on-chip network generator with the end goal of using it to design a complete an open-source SoC. *OpenSoC Fabric* consists of a hierarchy of classes, using Scala's object-oriented constructs. Each class (e.g., router) has an abstract definition which includes all the input and output ports as well as functionality common to all child classes. Child classes then define specific attributed and functionality. In addition, the interface between classes is standardized. This way, users wishing to extend or replace modules may easily do so by using principles of object-oriented programming. Each module also takes a list of parameters at the time of instantiation to set numeric values to internal variables. An overview of the hierarchy of classes is shown in figure 1:
+*OpenSoC Fabric* is an on-chip network generator designed be hierarchical, modular, and high parameterizable. It aims to provide a complete and powerful on-chip network generator with the end goal of using it to design a complete an open-source SoC. *OpenSoC Fabric* consists of a hierarchy of classes, using Scala's object-oriented constructs. Each class (e.g., router) has an abstract definition which includes all the input and output ports as well as functionality common to all child classes. Child classes then define specific attributed and functionality. In addition, the interface between classes is standardized. This way, users wishing to extend or replace modules may easily do so by using principles of object-oriented programming. Each module also takes a list of parameters at the time of instantiation to set numeric values to internal variables. An overview of the hierarchy of classes is shown in figure \ref{figure:hierarchy}.
 
-/george{below is figure 1 with caption: Module hierarchy of OpenSoC Fabric. Each module's common attributes and I/O ports are defined in an abstract class. The interface between modules is standardized.}
-![hierarchy_diagram](http://socks.lbl.gov/uploads/ffard/OpenSoC/fc03d634c9/hierarchy_diagram.jpg)
+![Module hierarchy of OpenSoC Fabric. Each module's common attributes and I/O ports are defined in an abstract class. The interface between modules is standardized.\label{figure:hierarchy}](http://socks.lbl.gov/uploads/ffard/OpenSoC/fc03d634c9/hierarchy_diagram.jpg)
 
 ![mesh](http://socks.lbl.gov/uploads/ffard/OpenSoC/588225891b/mesh.png)
 ![flfy](http://socks.lbl.gov/uploads/ffard/OpenSoC/d7180eaefe/flfy.png)
