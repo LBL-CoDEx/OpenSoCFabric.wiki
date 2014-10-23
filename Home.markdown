@@ -115,6 +115,8 @@ Our current plans for future work are as follows:
 at the network endpoints. As the list of features and use cases grows,
 we can extend the list of interfaces to include either custom or more powerful standardized interfaces. Also perhaps coherency support.
 
+Classes in I/E queues.
+
 ### License Information
 
 TODO
