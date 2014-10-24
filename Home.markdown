@@ -1,4 +1,4 @@
--># OpenSoC Fabric: On-Chip Network Generator<-
+# ->OpenSoC Fabric: On-Chip Network Generator<-
 
 ->## User and Reference Manual v1.0<-
 
