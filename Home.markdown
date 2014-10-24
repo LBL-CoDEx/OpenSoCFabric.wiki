@@ -125,10 +125,25 @@ TODO: There is also a "flit" class that is independent and uses bitunion. I assu
 
 * **Switch**: Implements a mux-based crossbar of variable inputs and outputs. Currently tri-state implementations are unsupported by chisel.
 
+![A diagram of the VC router.\label{figure:vcrouter}](http://socks.lbl.gov/uploads/ffard/OpenSoC/0d7b462ae1/VCRouter.jpg)
+
+* **Router**: The router abstract class only defines the set of input and output flit channels that all routers must take.
+
+*Child classes*: WormholeRouter, VCRouter. A diagram of the VC router is shown in figure~\ref{figure:vcrouter}. The red injection and ejection queues are at the network boundaries and thus not inside the router. Incoming flits are stored in input queues. Input queues are divided per VC. Each input VC queue stores state for the flit at its head with the pipeline stage it is currently in, as well as the chosen output and range of eligible VCs provided by the routing function (there is one routing function instance per input VC).
+
+The router includes one VC allocator that performs allocation for "input ports" x "VCs" requestors and "output ports" x "VCs" resources. Therefore, each output VC is a separate resource and can get allocated independently. VCs are assigned (locked) to packets until the entire packet has left the input VC. This is to prevent interleaving of packets inside the same VC. The switch allocator performs an allocation for the same "input ports" x "VCs" requestors but only "output ports" resources. That is because the switch is a shared physical resources and only one flit may depart an input in any given cycle even if there are multiple eligible flits in the same input (but different VCs).
+
+At the output side of the router there is a set of pipeline registers. Routers use credit-based flow control. Flits departing an input VC generate a credit to the previous router to signify that a slot in the specified VC was just made available. Arriving credits increase the credit count for a given output VC (output VCs correspond to input VCs of the next router). Output VCs with a zero credit count are ineligible to receive flits to prevent buffer overflow.
+
+Currently, once packets reach the head of their input VCs they spend one cycle to route, one cycle to get allocated a VC (assuming no contention), one cycle to allocate the switch, one then one cycle to traverse the switch and get stored into the output registers so that they can traverse the channel.
+
+The wormhole router is similar to VCRouter but lacks VCs. As such, it doesn't have the VC allocation pipeline stage.
+
+TODO: The names of the router classes above may be different after the merge. I suppose we will have a VC router and a wormhole router? A wormhole router can be the special case of the VC router when VC = 1, but in that case we'd have to remove the VC allocation pipeline step automatically.
 
 TODO Mention bitunion?
 
-![VCRouter](http://socks.lbl.gov/uploads/ffard/OpenSoC/0d7b462ae1/VCRouter.jpg)
+
 
 
 ### Packet and Flit Format
