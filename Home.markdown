@@ -93,14 +93,13 @@ All lower-level modules also include unit testers to aid development of new modu
 
 This section goes into more detail for each specific module:
 
+* **Allocator*: The allocator class grants a variable number of resources to a variable number of requestors. Resources can be VCs to implement a VC allocator, or output ports for a switch allocator. Each resource also has an input to specify whether it is eligible (ready) to be allocated. Finally, requestors that previously received a grant may lock the resource such that the allocator does not grant it to another requestor. This is used to ensure that the VC allocator does not grant an output VC to another packet before the previous one is completely transmitted to the output.
+..* *Child classes*: IFSeparableAllocator(TODO): This child allocator class implements an input-first separable allocator with round-robin arbiters (RRarbiter).
 
 TODO Below
 
 ![VCRouter](http://socks.lbl.gov/uploads/ffard/OpenSoC/0d7b462ae1/VCRouter.jpg)
 
-Every module inside *OpenSoC Fabric* is designed to have standard interface to other modules. This makes each module replaceable so users who want to do their own design space exploration and want to design their own modules are encouraged to do so. figure 3? shows another view of the module hierarchy, focusing on modularity. New modules can be individually developed and tested, and then included in the hierarchy. This is made even easier by using individual module testers already included in *OpenSoC Fabric*, such as for allocators and routing functions. Finally, module configuration is performed by a configuration module instance passed down to child modules at instantiation time. When creating new modules, users need to add their configuration parameters to the configuration module, so that user options can be properly passed down the hierarchy.
-
-While many of the above concepts that *OpenSoC Fabric*'s internal configuration is based on stem from object-oriented design, applying these concepts to significantly ease development while producing hardware RTL in addition to software models is a new capability. *OpenSoC Fabric* makes it easy for users to configure the network as desired through the configuration class. *OpenSoC Fabric* also makes it easy for users who want to extend the network's functionality by editing code, through providing a hierarchical and modular design, as well as individual module testers.
 
 ![abstract_modules](http://socks.lbl.gov/uploads/ffard/OpenSoC/15c7380df3/abstract_modules.png)
 
