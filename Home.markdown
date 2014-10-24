@@ -93,8 +93,13 @@ All lower-level modules also include unit testers to aid development of new modu
 
 This section goes into more detail for each specific module:
 
-* **Allocator*: The allocator class grants a variable number of resources to a variable number of requestors. Resources can be VCs to implement a VC allocator, or output ports for a switch allocator. Each resource also has an input to specify whether it is eligible (ready) to be allocated. Finally, requestors that previously received a grant may lock the resource such that the allocator does not grant it to another requestor. This is used to ensure that the VC allocator does not grant an output VC to another packet before the previous one is completely transmitted to the output.
-..* *Child classes*: IFSeparableAllocator(TODO): This child allocator class implements an input-first separable allocator with round-robin arbiters (RRarbiter).
+* **Arbiter**: The arbiter class takes a variable number of requests and grants one of them each cycle. Only a single grant is generated because it is assumed that there is a single resource to arbitrate for. Arbiters are used as building blocks for some types of allocators.
+
+*Child classes*: RRarbiter:
+
+* **Allocator**: The allocator class grants a variable number of resources to a variable number of requestors. Resources can be VCs to implement a VC allocator, or output ports for a switch allocator. Each resource also has an input to specify whether it is eligible (ready) to be allocated. Finally, requestors that previously received a grant may lock the resource such that the allocator does not grant it to another requestor. This is used to ensure that the VC allocator does not grant an output VC to another packet before the previous one is completely transmitted to the output.
+
+*Child classes*: IFSeparableAllocator(TODO): This child allocator class implements an input-first separable allocator with round-robin arbiters (RRarbiter).
 
 TODO Below
 
