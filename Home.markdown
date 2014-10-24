@@ -87,7 +87,9 @@ TODO Expose routing function choice as parameter, router, allocator as user para
 
 *OpenSoC Fabric* consists of a hierarchical collection of modules, as previously shown in section "High-level overview". Instantiating the top-level module will instantiate the specified topology and all required other modules (such as routers and allocators), with the specified parameters. Some lower-level modules expect parameters that are not expected by the top-level module. In those cases, the instantiating module is responsible for deriving the desired values from user-specified parameters. For example, VC allocators in routers calculate the number of output VCs to allocate based on the number of output ports and VCs. The input and output ports between modules is well defined to allow easy replace of existing modules with new ones.
 
-In addition, for each module there is an abstract implementation that includes the inputs, outputs, and functionality that is common to all child modules of that type. For example, the allocator abstract module defines the necessary input and output ports, as shown in Lst.~\ref{lst:abstract-allocator}. Specific allocator implementations, such as separable allocators, are defined as child modules that inherit those set of inputs and outputs, and implement the necessary functionality.
+![The abstract module allocator defines qualities and I/O ports common to all allocators. Child classes then implement specific functionality.\label{figure:abstract-allocator}](http://socks.lbl.gov/uploads/ffard/OpenSoC/15c7380df3/abstract_modules.png)
+
+In addition, for each module there is an abstract implementation that includes the inputs, outputs, and functionality that is common to all child modules of that type. For example, the allocator abstract module defines the necessary input and output ports, as shown in Figure.~\ref{figure:abstract-allocator}. Specific allocator implementations, such as separable allocators, are defined as child modules that inherit those set of inputs and outputs, and implement the necessary functionality.
 
 All lower-level modules also include unit testers to aid development of new modules. Those unit testers should be used to verify functionality before integrating with the network. Unit testers may need to be extended or modified depending on what exactly needs to be tested in each module.
 
@@ -117,12 +119,17 @@ TODO: There is also a "flit" class that is independent and uses bitunion. I assu
 
 *Child classes*: PacketToFlit: This module takes a packet as parameter and divides it into flits of the appropriate format. It consists of a FSM and a packet queue. It also contains two functions: one to create a body flit and one to create a head flit.
 
-TODO Below
+* **InjectionChannelQ**: This module implements an injection queue which receives flits from the network endpoints (traffic sources) and injects them to the attached router respecting credits. The queue has a single produces and a single consumer. Flits are sent to the consumer when credits are available.
+
+* **RouterRegFile**: This implements a register file used by the router to store head flit information to perform allocation and routing while the head flit itself resides in the input queue.
+
+* **Switch**: Implements a mux-based crossbar of variable inputs and outputs. Currently tri-state implementations are unsupported by chisel.
+
+
+TODO Mention bitunion?
 
 ![VCRouter](http://socks.lbl.gov/uploads/ffard/OpenSoC/0d7b462ae1/VCRouter.jpg)
 
-
-![abstract_modules](http://socks.lbl.gov/uploads/ffard/OpenSoC/15c7380df3/abstract_modules.png)
 
 ### Packet and Flit Format
 
