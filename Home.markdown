@@ -141,10 +141,17 @@ The wormhole router is similar to VCRouter but lacks VCs. As such, it doesn't ha
 
 TODO: The names of the router classes above may be different after the merge. I suppose we will have a VC router and a wormhole router? A wormhole router can be the special case of the VC router when VC = 1, but in that case we'd have to remove the VC allocation pipeline step automatically.
 
+* **RoutingFunction**: A routing function receives the necessary information from a head flit (because that contains the destination information) and returns a range of eligible output ports and output VCs for the packet the head flit belongs to. Routing is performed only for the head flit of a packet since body flits follow the same route.
+
+*Child classes*: CMeshDOR, CFlatBflyDOR. Each child class is specific to a topology. CMeshDOR implements dimension-order routing for the concentrated mesh. CFlatBFlyDOR implements dimension-order routing for the flattened butterfly. Dimension-order routing exhausts all hops in one dimension before switching to the next. In a 2D mesh, this means a packet will perform all of its hops in the X dimension before taking hops in Y. Because this routing is inherently deadlock free because it prevents cyclic dependencies, packets are eligible for all VCs regardless of type.
+
+* **Topology**: The topology class contains all routers and channels, and is responsible for connecting routers and channels correctly. Every topology contains a convention the routing function for that topology must be aware of. That's because output channels are stored in a vector inside each router. Therefore, if the channel with the lowest index connects to the local endpoint (ejects from the network), the routing function must be aware of that convention. Our current topologies connect injection/ejection channels to the lowest index input and output ports. The rest of the identifiers are assigned in dimension order, starting from positive directions. For example, the output channel that connects to a router with a greater X dimension (e.g., from router 0,0 to 1,0) has an index of 2 in the vector, the output channel that connects to a router with a lower X has an index of 3, etc.
+
+The topology class also acts as an interface of the network and traffic generation. The topology exposes injection and ejection channels that the top-level module uses to inject and eject traffic. Finally, the topology class may contain some statistics counters.
+
+*Child classes*: CMesh, CFlatFly: The CMesh topology class instantiates a concentrated mesh of any dimension. CFlatFly implements a concentrated flattened butterfly of any dimension. As specified in the "user parameters" section, the routers per dimension in each of the two topologies need not be the same. In other words, the topologies do not have to be square. The CMesh connects every router to its adjacent neighbors, as shown in figure~\ref{figure:mesh}. CFlatFly connects every router to every other router that shares at least one dimension. In the case of a 2D flattened butterfly which is shown in figure~\ref{figure:ffly}, every router connects to every other router in the same row and in the same column.
+
 TODO Mention bitunion?
-
-
-
 
 ### Packet and Flit Format
 
