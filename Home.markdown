@@ -93,13 +93,29 @@ All lower-level modules also include unit testers to aid development of new modu
 
 This section goes into more detail for each specific module:
 
-* **Arbiter**: The arbiter class takes a variable number of requests and grants one of them each cycle. Only a single grant is generated because it is assumed that there is a single resource to arbitrate for. Arbiters are used as building blocks for some types of allocators.
+* **Arbiter**: The arbiter class takes a variable number of requests and grants one of them each cycle. Only a single grant is generated because it is assumed that there is a single resource to arbitrate for. Arbiters are used as building blocks for some types of allocators. Requests also have a separate lock input that, when asserted, maintains the grant to that requestor.
 
-*Child classes*: RRarbiter:
+*Child classes*: RRarbiter: This implements a round robin arbiter. Once the grant is released from a requestor, the next requestor in order gets priority.
 
 * **Allocator**: The allocator class grants a variable number of resources to a variable number of requestors. Resources can be VCs to implement a VC allocator, or output ports for a switch allocator. Each resource also has an input to specify whether it is eligible (ready) to be allocated. Finally, requestors that previously received a grant may lock the resource such that the allocator does not grant it to another requestor. This is used to ensure that the VC allocator does not grant an output VC to another packet before the previous one is completely transmitted to the output.
 
 *Child classes*: IFSeparableAllocator(TODO): This child allocator class implements an input-first separable allocator with round-robin arbiters (RRarbiter).
+
+* **FlitCommon**: This class defines the fields that are common to all types of flits. This includes the packet ID field and a bit to denote if this flit is tail or now.
+
+*Child classes*: HeadFlit, BodyFlit. These two classes define fields specific to head and then body flits. For example, head flits contain destination information and body flits contain payload.
+
+TODO: There is also a "flit" class that is independent and uses bitunion. I assume that is deprecated? If "flit" is the correct one the text above should be changed to reflect it. If both are used it should be explained.
+
+* **Credit**: This class defines a credit and the fields it contains.
+
+* **Channel**: This class defines a channel. Channels transport flits to one direction and credits to the opposite direction.
+
+* **InputPacketInterface**: This class implements synthesizable hardware to divide packets into the appropriate number of flits. It is used with test harnesses that inject packets into the network. It uses an instance of the class "PacketToFlit".
+
+* **InputToFlit**: This is an abstract class that takes a data structure as input and generates a collection of flits.
+
+*Child classes*: PacketToFlit: This module takes a packet as parameter and divides it into flits of the appropriate format. It consists of a FSM and a packet queue. It also contains two functions: one to create a body flit and one to create a head flit.
 
 TODO Below
 
@@ -112,11 +128,36 @@ TODO Below
 
 TODO: Provide a table outlining each bit field of a packet that the harness generates (makes extensions or the harness easy), and each field of a flit that the router expects.
 
+//-------------------------------
+// Packet format
+// All packet fields are the same width and must be a power of 2
+// It is currently assumed that packet width is equal to flit payload width
+//
+//  Packet: 
+// ----------------------------------------------------
+// | Source Address       							  | 
+// ----------------------------------------------------
+// | Destination Address   							  |
+// ----------------------------------------------------
+// | Total Length | Payload Length | Additional Flags |
+// ----------------------------------------------------
+// | PacketID | Command | Command Options 			  | 
+// ----------------------------------------------------
+// |   ------- RESERVED FOR DEBUG -------			  |
+// ----------------------------------------------------
+// | Payload Phase 0								  |
+// ----------------------------------------------------
+//                ...
+// ----------------------------------------------------
+// | Payload Phase N							 	  |
+// ----------------------------------------------------
 Also tell them how to extend the format if needed. I.e., how to change, add, or move fields.
 
 ### Interoperability
 
-The current top-level network modules accept flits as inputs. Therefore, the test harness is responsible for generating packets, dividing them into flits with the proper format, and injecting/ejecting them to and from the network respecting credits. In upcoming releases of the *OpenSoC Fabric*, the top level modules will implement an AXI4-Lite interface~\cite{Axi} ready-valid interface to accept messages and then divide them into packets and flits in synthesizable hardware, as shown in the figure below.
+The current top-level network modules accept flits or packets as inputs. Therefore, the test harness is responsible for generating messages and dividing them into packets with the proper format, and injecting/ejecting them to and from the network respecting credits. The test hardness can also inject directly flits. In upcoming releases of the *OpenSoC Fabric*, the top level modules will implement an AXI4-Lite interface~\cite{Axi} ready-valid interface to accept messages and then divide them into packets and flits in synthesizable hardware, as shown in the figure below.
+
+TODO: Explain how the test hardness can inject packets or flits. Does it set a parameter? Does it instantiate a different top-level module?
 
 ![axi](http://socks.lbl.gov/uploads/ffard/OpenSoC/70c32e969c/axi.png)
 
