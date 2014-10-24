@@ -66,6 +66,7 @@ This section contains a list of all parameters currently passed down to the top 
 * **Concentration**: The number of endpoints (injection and ejection queues) that connect to each router.
 * **queueDepth**: The queue size of the input buffers in each router. TODO Injection queues?
 * **numInputVCs**: This sets the number of virtual channels in each input port for the VC router. TODO: Fbfly ignores this.
+TODO: I also noticed the injection (or input I'm not sure) queue has two parameters: inputVCs and VCs. Are those user visible? What is the difference?
 * **Topology**: Which of the available topologies is instantiated is controlled by the top-level module that the test harness instantiates. "OpenSoC_CFlatBfly" will construct a flattened butterfly whereas "OpenSoC_CMesh} will construct a CMesh.
 * **RoutingFunction**: The routing function is currently set by the top-level module when instantiating the topology. For example, "OpenSoC_CFlatFly" needs to set the parameter "rfCtor" to the "CFlatFly" topology class to the value of "CFlatBflyDOR" for dimension-order routing. TODO This may change.
 * **Router**: TODO This may change as well.
@@ -84,15 +85,16 @@ TODO Expose routing function choice as parameter, router, allocator as user para
 
 ### Internal Architecture
 
+*OpenSoC Fabric* consists of a hierarchical collection of modules, as previously shown in section "High-level overview". Instantiating the top-level module will instantiate the specified topology and all required other modules (such as routers and allocators), with the specified parameters. Some lower-level modules expect parameters that are not expected by the top-level module. In those cases, the instantiating module is responsible for deriving the desired values from user-specified parameters. For example, VC allocators in routers calculate the number of output VCs to allocate based on the number of output ports and VCs. The input and output ports between modules is well defined to allow easy replace of existing modules with new ones.
+
+In addition, for each module there is an abstract implementation that includes the inputs, outputs, and functionality that is common to all child modules of that type. For example, the allocator abstract module defines the necessary input and output ports, as shown in Lst.~\ref{lst:abstract-allocator}. Specific allocator implementations, such as separable allocators, are defined as child modules that inherit those set of inputs and outputs, and implement the necessary functionality.
+
+All lower-level modules also include unit testers to aid development of new modules. Those unit testers should be used to verify functionality before integrating with the network. Unit testers may need to be extended or modified depending on what exactly needs to be tested in each module.
+
+This section goes into more detail for each specific module:
 
 
-
-TODO: Don't forget to mention individual unit testers and how they are useful for adding functionality.
-Also mention the output registers are implemented as buffers but behave as registers.
-
-This explains each module one by one, including I/O ports and any internal (not externally visible) parameters.
-
-We have designed *OpenSoC Fabric* to be hierarchical, modular, and high parameterizable. As shown in Fig1?, each *OpenSoC Fabric* module has a well-defined parent and set of children. For each module, there is an abstract implementation that includes the inputs, outputs, and functionality that is common to all child modules of that type. For example, the allocator abstract module defines the necessary input and output ports, as shown in Lst.~\ref{lst:abstract-allocator}. Specific allocator implementations, such as separable allocators, are defined as child modules that inherit those set of inputs and outputs, and implement the necessary functionality.
+TODO Below
 
 ![VCRouter](http://socks.lbl.gov/uploads/ffard/OpenSoC/0d7b462ae1/VCRouter.jpg)
 
