@@ -55,7 +55,9 @@ Currently we have the following tests available:
 
 *sbt "run --harnessName OpenSoC_CMeshTester_Random --moduleName OpenSoC_CMesh"*
 
+* **Statistics collected from tests:** All of the above tests will generate three .csv files in the *hardware/* folder: channelUtilOut.csv, latency.csv, and routerUtilOut.csv.  These values can be plotted using the included statPlot.py; you will need to have [numPy](http://www.numpy.org/) installed.
 
+If you would like to add additional tests, or your own modules, you can specify these on the command line by adding your test and/or module to *hardware/src/main/scala/main.scala.*  You will find two switch statements which create a modules and test harnesses.  You will need to edit these statements to include your module or test harness.  The text string in each *case* statement much match exactly the harnessName or moduleName argument passed in on the command line.
 
 This section should briefly explain how to compile it, link to chisel tutorials and download URLs, and explain how to change the output from C++ to Verilog and what the other flags in the harness are.
 
