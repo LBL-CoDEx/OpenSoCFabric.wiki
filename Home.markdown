@@ -13,7 +13,7 @@ TODO{table of contents and figures}
 
 Lawrence Berkeley National Laboratory, 1 Cyclotron Road, Berkeley, California 94720
 
-Contact email: TODO{opensoc email}
+Contact : http://opensocfabric.lbl.gov/contact.php
 
 ### High-Level Overview
 
