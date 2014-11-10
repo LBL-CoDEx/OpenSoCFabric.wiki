@@ -43,7 +43,8 @@ By default, OpenSoC will build the C++ model of the network for simulation on yo
 If you would prefer a Verilog model, rather than the C++ model, then adding the *--buildVerilog* command line option will build a verilog model of your network rather than the C++ model.
 
 Currently we have the following tests available:
-**Random Flit with variable injection rate:** This test will inject flits at a controlled injection rate set by the command line argument *--injRate <Rate>* where *Rate* is an integer representing the desired injection rate percentage.  An example of this test with a 50% injection rate is:
+* **Random Flit with variable injection rate:** This test will inject flits at a controlled injection rate set by the command line argument *--injRate <Rate>* where *Rate* is an integer representing the desired injection rate percentage.  An example of this test with a 50% injection rate is:
+
 *sbt "run --harnessName OpenSoC_CMeshTester_Random_VarInjRate --moduleName OpenSoC_CMesh_Flit --injRate 50"* 
 
 This section should briefly explain how to compile it, link to chisel tutorials and download URLs, and explain how to change the output from C++ to Verilog and what the other flags in the harness are.
