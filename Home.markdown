@@ -43,9 +43,19 @@ By default, OpenSoC will build the C++ model of the network for simulation on yo
 If you would prefer a Verilog model, rather than the C++ model, then adding the *--buildVerilog* command line option will build a verilog model of your network rather than the C++ model.
 
 Currently we have the following tests available:
-* **Random Flit with variable injection rate:** This test will inject flits at a controlled injection rate set by the command line argument *--injRate <Rate>* where *Rate* is an integer representing the desired injection rate percentage.  An example of this test with a 50% injection rate is:
+* **Random Flit with variable injection rate:** This test will inject flits with a random destination at a controlled injection rate set by the command line argument *--injRate <Rate>* where *Rate* is an integer representing the desired injection rate percentage.  An example of this test with a 50% injection rate is:
 
 *sbt "run --harnessName OpenSoC_CMeshTester_Random_VarInjRate --moduleName OpenSoC_CMesh_Flit --injRate 50"* 
+
+* **Neighbor Pattern with variable injection rate:** This test will inject flits with a neighboring router as a destination at a controlled injection rate set by the command line argument *--injRate <Rate>* where *Rate* is an integer representing the desired injection rate percentage.  An example of this test with a 50% injection rate is:
+
+*sbt "run --harnessName OpenSoC_CMeshTester_Neighbor_VarInjRate --moduleName OpenSoC_CMesh_Flit --injRate 50"* 
+
+* **Random Packet with 100% injection rate:** This test demonstrates OpenSoC's use of packets vs. flits and will inject packets into the network with a random destination.  This test will drive all network ports to saturation. The command line below will run this test:
+
+*sbt "run --harnessName OpenSoC_CMeshTester_Random --moduleName OpenSoC_CMesh"*
+
+
 
 This section should briefly explain how to compile it, link to chisel tutorials and download URLs, and explain how to change the output from C++ to Verilog and what the other flags in the harness are.
 
