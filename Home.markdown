@@ -30,11 +30,18 @@ Contact : http://opensocfabric.lbl.gov/contact.php
 ![chisel](http://socks.lbl.gov/uploads/ffard/OpenSoC/34d689d1d3/chisel.png)
 
 \george{Replace with section numbers}
-This manual is organized as follows: Section~\ref{section:using and compiling opensoc fabric} explains how to compile and use this infrastructure, including an overview of the test harness with emphasis on statistics and traffic patterns. Section~\ref{section:parameters} explains each parameter passed from the top-level module below the hierarchy. Section~\ref{section:internal architecture} outlines the functionality, input and output interface, as well as the structure of each module. Section~\ref{section:interoperability and future plans} provides a brief overview of our immediate plans, especially as they relate standarized interfaces to provide to interoperability with other IP blocks in the context of designing a complete SoC. Finally, section~\ref{section:license} contains the license legal text.
+This manual is organized as follows: Section~\ref{section:using and compiling opensoc fabric} explains how to compile and use this infrastructure, including an overview of the test harness with emphasis on statistics and traffic patterns. Section~\ref{section:parameters} explains each parameter passed from the top-level module below the hierarchy. Section~\ref{section:internal architecture} outlines the functionality, input and output interface, as well as the structure of each module. Section~\ref{section:interoperability and future plans} provides a brief overview of our immediate plans, especially as they relate standardized interfaces to provide to interoperability with other IP blocks in the context of designing a complete SoC. Finally, section~\ref{section:license} contains the license legal text.
 
 ### Using and Compiling OpenSoC Fabric
 
 TODO
+
+*OpenSoC Fabric* can be downloaded from our [github] (https://github.com/LBL-CoDEx/OpenSoCFabric) page.  In addition to our scala code, you will first want to install [Chisel].(https://chisel.eecs.berkeley.edu/)  Once Chisel is installed you can navigate to the *hardware/* folder in the OpenSoC git repo.  By default, OpenSoC is configured to a 2x2 Mesh Network with wormhole routing and a concentration of one.  To run a simple random flit injection test simply execute the following command in the *hardware/* folder:
+*sbt "run --harnessName OpenSoC_CMeshTester_Random --moduleName OpenSoC_CMesh_Flit"*
+
+By default, OpenSoC will build the C++ model of the network for simulation on your local machine.  Depending on the speed of your machine this test should complete in about a minute.  Once complete, you will find a .vcd file in the *hardware/* folder that is viewable with any vcd viewer (such as [Scansion](http://www.logicpoet.com/scansion/) or [GTKwave.](http://gtkwave.sourceforge.net/) 
+
+
 
 This section should briefly explain how to compile it, link to chisel tutorials and download URLs, and explain how to change the output from C++ to Verilog and what the other flags in the harness are.
 
