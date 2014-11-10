@@ -55,17 +55,12 @@ Currently we have the following tests available:
 
 *sbt "run --harnessName OpenSoC_CMeshTester_Random --moduleName OpenSoC_CMesh"*
 
-* **Statistics collected from tests:** All of the above tests will generate three .csv files in the *hardware/* folder: channelUtilOut.csv, latency.csv, and routerUtilOut.csv.  These values can be plotted using the included statPlot.py; you will need to have [numPy](http://www.numpy.org/) installed.
+* **Statistics collected from tests:** All of the above tests will generate three .csv files in the *hardware/* folder: channelUtilOut.csv, latency.csv, and routerUtilOut.csv.  These values can be plotted using the included statPlot.py; you will need to have [numPy](http://www.numpy.org/) installed.  Example output plots of flit latencies and router utilization are shown below.  Latencies are collected within the tester while router utilization is collected through the use of a probe *(hardware/src/main/scala/busprobe.scala)* which monitors channel and router utilization.
 
 If you would like to add additional tests, or your own modules, you can specify these on the command line by adding your test and/or module to *hardware/src/main/scala/main.scala.*  You will find two switch statements which create a modules and test harnesses.  You will need to edit these statements to include your module or test harness.  The text string in each *case* statement much match exactly the harnessName or moduleName argument passed in on the command line.
 
-This section should briefly explain how to compile it, link to chisel tutorials and download URLs, and explain how to change the output from C++ to Verilog and what the other flags in the harness are.
 
-It should also explain how to change the traffic pattern and injection rate, as well as how to collect statistics. Except for parameters (which are in the next section), this section contains everything a user who doesn't want to write code should know.
 
-Then, it explains the test harness a little more for people who want to either define new statistics or more importantly new traffic patterns. Clarify that the harness is scala and thus not synthesizable.
-
-NOTE: You can use the text and figures below to as example statistics and explain how to get those. Explain the steps to generate them, so they can do it too as well as alternative statistics.
 
 Caption for figures: Packet latency and router utilization statistics for a 3x1 wormhole network using the functional (C++) model.
 
