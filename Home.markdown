@@ -36,12 +36,15 @@ This manual is organized as follows: Section~\ref{section:using and compiling op
 
 TODO
 
-*OpenSoC Fabric* can be downloaded from our [github] (https://github.com/LBL-CoDEx/OpenSoCFabric) page.  In addition to our scala code, you will first want to install [Chisel].(https://chisel.eecs.berkeley.edu/)  Once Chisel is installed you can navigate to the *hardware/* folder in the OpenSoC git repo.  By default, OpenSoC is configured to a 2x2 Mesh Network with wormhole routing and a concentration of one.  To run a simple random flit injection test simply execute the following command in the *hardware/* folder:
+*OpenSoC Fabric* can be downloaded from our [github] (https://github.com/LBL-CoDEx/OpenSoCFabric) page.  In addition to our scala code, you will first want to install [Chisel.](https://chisel.eecs.berkeley.edu/)  Once Chisel is installed you can navigate to the *hardware/* folder in the OpenSoC git repo.  By default, OpenSoC is configured to a 2x2 Mesh Network with wormhole routing and a concentration of one.  To run a simple random flit injection test with a 100% injection rate simply execute the following command in the *hardware/* folder:
 *sbt "run --harnessName OpenSoC_CMeshTester_Random --moduleName OpenSoC_CMesh_Flit"*
 
-By default, OpenSoC will build the C++ model of the network for simulation on your local machine.  Depending on the speed of your machine this test should complete in about a minute.  Once complete, you will find a .vcd file in the *hardware/* folder that is viewable with any vcd viewer (such as [Scansion](http://www.logicpoet.com/scansion/) or [GTKwave.](http://gtkwave.sourceforge.net/) 
+By default, OpenSoC will build the C++ model of the network for simulation on your local machine.  Depending on the speed of your machine this test should complete in about a minute.  Once complete, you will find a .vcd file in the *hardware/* folder that is viewable with any vcd viewer (such as [Scansion](http://www.logicpoet.com/scansion/) or [GTKwave.](http://gtkwave.sourceforge.net/))
+If you would prefer a Verilog model, rather than the C++ model, then adding the *--buildVerilog* command line option will build a verilog model of your network rather than the C++ model.
 
-
+Currently we have the following tests available:
+**Random Flit with variable injection rate:** This test will inject flits at a controlled injection rate set by the command line argument *--injRate <Rate>* where *Rate* is an integer representing the desired injection rate percentage.  An example of this test with a 50% injection rate is:
+*sbt "run --harnessName OpenSoC_CMeshTester_Random_VarInjRate --moduleName OpenSoC_CMesh_Flit --injRate 50"* 
 
 This section should briefly explain how to compile it, link to chisel tutorials and download URLs, and explain how to change the output from C++ to Verilog and what the other flags in the harness are.
 
