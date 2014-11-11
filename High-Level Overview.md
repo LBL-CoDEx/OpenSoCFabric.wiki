@@ -21,4 +21,4 @@
 This manual is organized as follows: Section~\ref{section:using and compiling opensoc fabric} explains how to compile and use this infrastructure, including an overview of the test harness with emphasis on statistics and traffic patterns. Section~\ref{section:parameters} explains each parameter passed from the top-level module below the hierarchy. Section~\ref{section:internal architecture} outlines the functionality, input and output interface, as well as the structure of each module. Section~\ref{section:interoperability and future plans} provides a brief overview of our immediate plans, especially as they relate standardized interfaces to provide to interoperability with other IP blocks in the context of designing a complete SoC. Finally, section~\ref{section:license} contains the license legal text.
 
 
-[OpenSoC-Hierarchy]: media/OpenSoC-Hierarchy.eps "OpenSoC Fabric Hierarchy"
+[OpenSoC-Hierarchy]: media/OpenSoC-Hierarchy.png "OpenSoC Fabric Hierarchy"
