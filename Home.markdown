@@ -77,18 +77,18 @@ For the instantiation figure it would be good to place the relevant part of the 
 ```scala
 class MyOpenSoCFabric(NumPorts: UInt) extends OpenSoCFabric {
 	val io = new Bundle {
-		val Ports = Vec.fill(NumPorts) (new AXI())
+		val Ports = Vec.fill(NumPorts) ( new AXI() )
 	}
 	
 	val myInterfaces = Vec.fill(NumPorts){
-		Module (new NetworkInterface(NumPorts))
+		Module ( new NetworkInterface(NumPorts) )
 	}
 	val myInjectionQs = Vec.fill(NumPorts) {
-		Module (new InjectionQ())
+		Module ( new InjectionQ() )
 	}
 	val myTopo = Module( new Topology(NumPorts) )
 	val myEjectionQs = Vec.fill(NumPorts) {
-		Module (new EjectionQ())
+		Module ( new EjectionQ() )
 	}
 	for (i <- 0 until NumPorts-1) {
 		io.Ports(i) <> myInterfaces(i).io.AXIPort
@@ -99,8 +99,6 @@ class MyOpenSoCFabric(NumPorts: UInt) extends OpenSoCFabric {
 	}
 }
 ```
-
-<!-- ![example_instantiation](http://socks.lbl.gov/uploads/ffard/OpenSoC/d7feaf519e/example_instantiation.png) -->
 
 ### User Parameters
 
@@ -130,9 +128,24 @@ TODO Expose routing function choice as parameter, router, allocator as user para
 
 ### Internal Architecture
 
-*OpenSoC Fabric* consists of a hierarchical collection of modules, as previously shown in section "High-level overview". Instantiating the top-level module will instantiate the specified topology and all required other modules (such as routers and allocators), with the specified parameters. Some lower-level modules expect parameters that are not expected by the top-level module. In those cases, the instantiating module is responsible for deriving the desired values from user-specified parameters. For example, VC allocators in routers calculate the number of output VCs to allocate based on the number of output ports and VCs. The input and output ports between modules is well defined to allow easy replace of existing modules with new ones.
+*OpenSoC Fabric* consists of a hierarchical collection of modules, as previously shown in section "High-level overview". Instantiating the top-level module will instantiate the specified topology and all required other modules (such as routers and allocators), with the specified parameters. Some lower-level modules expect parameters that are not expected by the top-level module. In those cases, the instantiating module is responsible for deriving the desired values from user-specified parameters. For example, VC allocators in routers calculate the number of output VCs to allocate based on the number of output ports and VCs. The input and output ports between modules is well defined to allow easy replace of existing modules with new ones. For example, the following is the abstract Allocator module defining qualities and I/O ports common to all allocators; the child classes then implement speicifc functionality.
 
-![The abstract module allocator defines qualities and I/O ports common to all allocators. Child classes then implement specific functionality.\label{figure:abstract-allocator}](http://socks.lbl.gov/uploads/ffard/OpenSoC/15c7380df3/abstract_modules.png)
+```scala
+abstract class Allocator(parms: Parameters) extends Module(parms) {
+	val numReqs = parms.get[Int]("numReqs")
+	val numRes = parms.get[Int]("numRes")
+	val arbCtor = parms.get[Parameters=>Arbiter]("arbCtor")
+	val io = new Bundle {
+		val requests = Vec.fill(numRes) { Vec.fill(numReqs){ new RequestIO }.flip }
+		val resources = Vec.fill(numRes) { new ResourceIO }
+		val chosens = Vec.fill(numRes) { UInt(OUTPUT, Chisel.log2Up(numReqs)) }
+	}
+}
+
+class SwitchAllocator(parms: Parameters) extends Allocator(parms) {	
+	// Implementation
+}
+```
 
 In addition, for each module there is an abstract implementation that includes the inputs, outputs, and functionality that is common to all child modules of that type. For example, the allocator abstract module defines the necessary input and output ports, as shown in Figure.~\ref{figure:abstract-allocator}. Specific allocator implementations, such as separable allocators, are defined as child modules that inherit those set of inputs and outputs, and implement the necessary functionality.
 
