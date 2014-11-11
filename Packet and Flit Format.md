@@ -1,12 +1,25 @@
 ### Packet and Flit Format
 
-TODO: Provide a table outlining each bit field of a packet that the harness generates (makes extensions or the harness easy), and each field of a flit that the router expects.
+**Flit Format**
+These widths are arbitrary and are defined in the top-level parameters.
 
-**Packet format:**
+<table width=75%>
+	<tr>
+		<th colspan=2>Flit</th>
+	</tr>
+	<tr>
+		<th>Head</th>
+		<th>Body</th>
+	</tr>
+</table>
+
+When using flits in the network, make sure to use the flit creation modules (HeadFlit2Flit, BodyFlit2Flit, etc.) to make sure your flit gets generated correctly.
+
+**Packet Format**
 All packet fields are the same width and must be a power of 2
 It is currently assumed that packet width is equal to flit payload width
 
-<table width=75% align=center>
+<table width=75%>
 	<tr>
 		<th colspan=3>Packet</th>
 	</tr>
@@ -39,5 +52,3 @@ It is currently assumed that packet width is equal to flit payload width
 		<td colspan=3 align=center>Payload Phase N</td>
 	</tr>
 </table>
-
-Also tell them how to extend the format if needed. I.e., how to change, add, or move fields.
