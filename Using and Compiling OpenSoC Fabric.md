@@ -1,7 +1,3 @@
-# OpenSoC Fabric: On-Chip Network Generator
-
-## User and Reference Manual
-
 ### Using and Compiling OpenSoC Fabric
 
 TODO

@@ -1,7 +1,3 @@
-# OpenSoC Fabric: On-Chip Network Generator
-
-## User and Reference Manual
-
 ### Future Plans
 
 The current version of *OpenSoC Fabric* includes essential functionality to implement a state-of-the-art on-chip network with VCs. Our plans for future work include features that would either help usability or extend functionality. We are certainly open to suggestions from users. However, being a community-driven tool, *OpenSoC Fabric* depends on the contributions of users to grow into a more feature-complete package.

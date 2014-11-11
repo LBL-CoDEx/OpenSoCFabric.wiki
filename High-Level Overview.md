@@ -1,7 +1,3 @@
-# OpenSoC Fabric: On-Chip Network Generator
-
-## User and Reference Manual
-
 ### High-Level Overview
 
 *OpenSoC Fabric* is an on-chip network generator designed be hierarchical, modular, and high parameterizable. It aims to provide a complete and powerful on-chip network generator with the end goal of using it to design a complete an open-source SoC. *OpenSoC Fabric* consists of a hierarchy of classes, using Scala's object-oriented constructs. Each class (e.g., router) has an abstract definition which includes all the input and output ports as well as functionality common to all child classes. Child classes then define specific attributed and functionality. In addition, the interface between classes is standardized. This way, users wishing to extend or replace modules may easily do so by using principles of object-oriented programming. Each module also takes a list of parameters at the time of instantiation to set numeric values to internal variables. An overview of the hierarchy of classes is shown in figure \ref{figure:hierarchy}. Figure\ref{figure:datapath} is an abstract diagram to show the modules that that flits traverse from the time they enter the network until they exit.

@@ -1,7 +1,3 @@
-# OpenSoC Fabric: On-Chip Network Generator
-
-## User and Reference Manual
-
 ### User Parameters
 
 This section contains a list of all parameters currently passed down to the top level network module when instantiated in the test harness. The top-level module is the module which instantiates a topology class and the injection/ejection queues. There are currently two options: "OpenSoC_CFlatBfly" to instantiate a flattened butterfly and "OpenSoC_CMesh" for the concentrated mesh. This section is relevant to users who want to configure the network among the existing functionality without editing code. This list does not include parameters that are specific to lower-level modules (such as the arbiter), which are calculated and set by higher-level modules (such as the router).

@@ -1,7 +1,3 @@
-# OpenSoC Fabric: On-Chip Network Generator
-
-## User and Reference Manual
-
 ### Packet and Flit Format
 
 TODO: Provide a table outlining each bit field of a packet that the harness generates (makes extensions or the harness easy), and each field of a flit that the router expects.
