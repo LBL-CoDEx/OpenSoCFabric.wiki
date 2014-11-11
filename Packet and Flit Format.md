@@ -6,6 +6,40 @@ TODO: Provide a table outlining each bit field of a packet that the harness gene
 All packet fields are the same width and must be a power of 2
 It is currently assumed that packet width is equal to flit payload width
 
+<table>
+	<tr>
+		<th colspan=3>Packet</th>
+	</tr>
+	<tr>
+		<td colspan=3>Source Address</td>
+	</tr>
+	<tr>
+		<td colspan=3>Destination Address</td>
+	</tr>
+	<tr>
+		<td>Total Length</td>
+		<td>Payload Length</td>
+		<td>Additional Flags</td>
+	</tr>
+	<tr>
+		<td>Packet ID</td>
+		<td>Command</td>
+		<td>Command Options</td>
+	</tr>
+	<tr>
+		<td colspan=3>RESERVED</td>
+	</tr>
+	<tr>
+		<td colspan=3>Payload Phase 0</td>
+	</tr>
+	<tr>
+		<td colspan=3>...</td>
+	</tr>
+	<tr>
+		<td colspan=3>Payload Phase N</td>
+	</tr>
+</table>
+
 |Packet:              |                |                  |
  ---------------------|----------------|------------------|
 | Source Address      |                |                  |
