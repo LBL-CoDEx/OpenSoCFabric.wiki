@@ -1,7 +1,7 @@
 - [[Home]]
 - [[High-Level Overview]]
 - [[User Parameters]]
-- [[Internal Architecture]]
+- [[Architecture]]
 - [[Packet and Flit Format]]
 - [[Interoperability]]
 - [[Future Plans]]

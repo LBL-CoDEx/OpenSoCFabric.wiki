@@ -1,4 +1,4 @@
-### Internal Architecture
+### Architecture
 
 *OpenSoC Fabric* consists of a hierarchical collection of modules, as previously shown in section "High-level overview". Instantiating the top-level module will instantiate the specified topology and all required other modules (such as routers and allocators), with the specified parameters. Some lower-level modules expect parameters that are not expected by the top-level module. In those cases, the instantiating module is responsible for deriving the desired values from user-specified parameters. For example, VC allocators in routers calculate the number of output VCs to allocate based on the number of output ports and VCs. The input and output ports between modules is well defined to allow easy replace of existing modules with new ones. For example, the following is the abstract Allocator module defining qualities and I/O ports common to all allocators; the child classes then implement speicifc functionality.
 
