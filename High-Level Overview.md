@@ -15,7 +15,7 @@
 
 *OpenSoC Fabric* implements state-of-the-art wormhole flow control using pipelined input-queued routers with and without virtual channels (VCs)~\cite{VC}, and separable allocators with round-robin arbiters. In addition, a mesh and a flattened butterfly~\cite{ffly} topologies are provided that support concentration, shown in figures \ref{figure:mesh} and \ref{figure:ffly}, each with dimension-order routing (DOR). While we have plans to extend the functionality of this infrastructure, we rely on the contributions of users to make this tool more comprehensive. *OpenSoC Fabric* also includes a test harness (testbench) which generates and injects packets, and also ejects packets from the network. The test harness also defines whether compiling *OpenSoC Fabric* using Chisel will generate C++ or Verilog, as shown in figure 1.
 
-![chisel](http://socks.lbl.gov/uploads/ffard/OpenSoC/34d689d1d3/chisel.png)
+![Chisel Development Flow][Chisel]
 
 \george{Replace with section numbers}
 This manual is organized as follows: Section~\ref{section:using and compiling opensoc fabric} explains how to compile and use this infrastructure, including an overview of the test harness with emphasis on statistics and traffic patterns. Section~\ref{section:parameters} explains each parameter passed from the top-level module below the hierarchy. Section~\ref{section:internal architecture} outlines the functionality, input and output interface, as well as the structure of each module. Section~\ref{section:interoperability and future plans} provides a brief overview of our immediate plans, especially as they relate standardized interfaces to provide to interoperability with other IP blocks in the context of designing a complete SoC. Finally, section~\ref{section:license} contains the license legal text.
@@ -24,4 +24,5 @@ This manual is organized as follows: Section~\ref{section:using and compiling op
 [OpenSoC-Hierarchy]: media/OpenSoC-Hierarchy.png "OpenSoC Fabric Hierarchy"
 [OpenSoC-Block]: media/NoC-diagram.png "OpenSoC Fabric Block Diagram"
 [4x4Mesh]: media/mesh.png "Example 2D 4x4 Mesh Topology"
-[4x4FlatBFly]: media/flfly.png "Example 2D 4x4 Flattened Butterfly Topology"
+[4x4FlatBFly]: media/flfy.png "Example 2D 4x4 Flattened Butterfly Topology"
+[Chisel]: media/chisel.png "Chisel Development Flow"
