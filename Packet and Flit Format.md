@@ -6,7 +6,7 @@ TODO: Provide a table outlining each bit field of a packet that the harness gene
 All packet fields are the same width and must be a power of 2
 It is currently assumed that packet width is equal to flit payload width
 
-<table width=75%>
+<table width=75% align=center>
 	<tr>
 		<th colspan=3>Packet</th>
 	</tr>
