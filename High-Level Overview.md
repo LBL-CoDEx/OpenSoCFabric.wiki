@@ -8,10 +8,10 @@
 ![Module hierarchy of OpenSoC Fabric. Each module's common attributes and I/O ports are defined in an abstract class. The interface between modules is standardized.\label{figure:hierarchy}](http://socks.lbl.gov/uploads/ffard/OpenSoC/fc03d634c9/hierarchy_diagram.jpg)
 -->
 
-![An abstract view of the modules flits traverse from the time they enter the network until they exit\label{figure:datapath}](http://socks.lbl.gov/uploads/ffard/OpenSoC/1da561f1be/modules.jpg)
+![OpenSoC Fabric Block Diagram][OpenSoC-Block]
 
-![A 2D 4x4 mesh. Every router is connected to its four neighbors.\label{figure:mesh}](http://socks.lbl.gov/uploads/ffard/OpenSoC/588225891b/mesh.png)
-![A 2D 4x4 flattened butterfly topology. Every router is connected to every other router in the same row or column.\label{ffly}](http://socks.lbl.gov/uploads/ffard/OpenSoC/d7180eaefe/flfy.png)
+![Example 2D 4x4 Mesh Topology][4x4Mesh]
+![Example 2D 4x4 Flattened Butterfly Topology][4x4FlatBfly]
 
 *OpenSoC Fabric* implements state-of-the-art wormhole flow control using pipelined input-queued routers with and without virtual channels (VCs)~\cite{VC}, and separable allocators with round-robin arbiters. In addition, a mesh and a flattened butterfly~\cite{ffly} topologies are provided that support concentration, shown in figures \ref{figure:mesh} and \ref{figure:ffly}, each with dimension-order routing (DOR). While we have plans to extend the functionality of this infrastructure, we rely on the contributions of users to make this tool more comprehensive. *OpenSoC Fabric* also includes a test harness (testbench) which generates and injects packets, and also ejects packets from the network. The test harness also defines whether compiling *OpenSoC Fabric* using Chisel will generate C++ or Verilog, as shown in figure 1.
 
@@ -22,3 +22,6 @@ This manual is organized as follows: Section~\ref{section:using and compiling op
 
 
 [OpenSoC-Hierarchy]: media/OpenSoC-Hierarchy.png "OpenSoC Fabric Hierarchy"
+[OpenSoC-Block]: media/NoC-diagram.png "OpenSoC Fabric Block Diagram"
+[4x4Mesh]: media/mesh.png "Example 2D 4x4 Mesh Topology"
+[4x4FlatBFly]: media/flfly.png "Example 2D 4x4 Flattened Butterfly Topology"

@@ -4,4 +4,6 @@ The current top-level network modules accept flits or packets as inputs. Therefo
 
 TODO: Explain how the test hardness can inject packets or flits. Does it set a parameter? Does it instantiate a different top-level module?
 
-![axi](http://socks.lbl.gov/uploads/ffard/OpenSoC/70c32e969c/axi.png)
+![OpenSoC Fabric Abstract Diagram][NoC-Abstract]
+
+[NoC-Abstract]: media/NoC-Abstract.png "OpenSoC Fabric Abstract Diagram"

@@ -30,9 +30,9 @@ If you would like to add additional tests, or your own modules, you can specify 
 
 Caption for figures: Packet latency and router utilization statistics for a 3x1 wormhole network using the functional (C++) model.
 
-![router_utilizations](http://socks.lbl.gov/uploads/ffard/OpenSoC/e17e8ff3ee/router_utilizations.png)
+![Example Router Utilization][Router_Util]
 
-![packet_latencies](http://socks.lbl.gov/uploads/ffard/OpenSoC/455c7476d2/packet_latencies.png)
+![Example Packet Latencies][Packet_Laten]
 
 The two figures above show packet latency and router utilization statistics for a simple 3$\times$1 wormhole network using the functional (C++) model.
 Through this process we gained confidence in our ability to quickly generate both functional and RTL models,
@@ -59,3 +59,6 @@ class MyOpenSoCFabric(NumPorts: UInt) extends OpenSoCFabric {
 	}
 }
 ```
+
+[Router_Util]: media/router_utilizations.png "Example Router Utilization"
+[Packet_Laten]: media/packet_latencies.png "Example Packet Latencies"
