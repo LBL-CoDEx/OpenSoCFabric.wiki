@@ -46,16 +46,10 @@ class MyOpenSoCFabric(NumPorts: UInt) extends OpenSoCFabric {
 		val Ports = Vec.fill(NumPorts) ( new AXI() )
 	}
 	
-	val myInterfaces = Vec.fill(NumPorts){
-		Module ( new NetworkInterface(NumPorts) )
-	}
-	val myInjectionQs = Vec.fill(NumPorts) {
-		Module ( new InjectionQ() )
-	}
+	val myInterfaces = Vec.fill(NumPorts){ Module ( new NetworkInterface(NumPorts) ) }
+	val myInjectionQs = Vec.fill(NumPorts) { Module ( new InjectionQ() ) }
 	val myTopo = Module( new Topology(NumPorts) )
-	val myEjectionQs = Vec.fill(NumPorts) {
-		Module ( new EjectionQ() )
-	}
+	val myEjectionQs = Vec.fill(NumPorts) { Module ( new EjectionQ() ) }
 	for (i <- 0 until NumPorts-1) {
 		io.Ports(i) <> myInterfaces(i).io.AXIPort
 		myInterfaces(i).io.OutChannels <> myInjectionQs(i).io.In
