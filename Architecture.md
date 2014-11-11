@@ -55,7 +55,7 @@ TODO: There is also a "flit" class that is independent and uses bitunion. I assu
 
 * **Switch**: Implements a mux-based crossbar of variable inputs and outputs. Currently tri-state implementations are unsupported by chisel.
 
-![A diagram of the VC router.\label{figure:vcrouter}](http://socks.lbl.gov/uploads/ffard/OpenSoC/0d7b462ae1/VCRouter.jpg)
+![VC Router Diagram][vcrouter]
 
 * **Router**: The router abstract class only defines the set of input and output flit channels that all routers must take.
 
@@ -82,3 +82,5 @@ The topology class also acts as an interface of the network and traffic generati
 *Child classes*: CMesh, CFlatFly: The CMesh topology class instantiates a concentrated mesh of any dimension. CFlatFly implements a concentrated flattened butterfly of any dimension. As specified in the "user parameters" section, the routers per dimension in each of the two topologies need not be the same. In other words, the topologies do not have to be square. The CMesh connects every router to its adjacent neighbors, as shown in figure~\ref{figure:mesh}. CFlatFly connects every router to every other router that shares at least one dimension. In the case of a 2D flattened butterfly which is shown in figure~\ref{figure:ffly}, every router connects to every other router in the same row and in the same column.
 
 TODO Mention bitunion?
+
+[vcrouter]: media/VCRouter.jpg "VC Router Diagram"
