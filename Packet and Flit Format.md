@@ -1,9 +1,9 @@
 ### Packet and Flit Format
 
-**Flit Format**
+#### Flit Format
 These widths are arbitrary and are defined in the top-level parameters.
 
-<table width=75%>
+<table>
 	<tr>
 		<th colspan=2>Flit</th>
 	</tr>
@@ -11,15 +11,29 @@ These widths are arbitrary and are defined in the top-level parameters.
 		<th>Head</th>
 		<th>Body</th>
 	</tr>
+	<tr>
+		<td align=center colspan=2>Packet ID</td>
+	</tr>
+	<tr>
+		<td align=center colspan=2>isTail</td>
+	</tr>
+	<tr>
+		<td align=center>Packet Type</td>
+		<td align=center>Flit ID</td>
+	</tr>
+	<tr>
+		<td align=center>Destination</td>
+		<td align=center>Payload</td>
+	</tr>
 </table>
 
-When using flits in the network, make sure to use the flit creation modules (HeadFlit2Flit, BodyFlit2Flit, etc.) to make sure your flit gets generated correctly.
+When using flits in the network, make sure to use the flit creation modules (*HeadFlit2Flit*, *BodyFlit2Flit*, etc.) to make sure your flit gets generated correctly.
 
-**Packet Format**
+#### Packet Format
 All packet fields are the same width and must be a power of 2
 It is currently assumed that packet width is equal to flit payload width
 
-<table width=75%>
+<table>
 	<tr>
 		<th colspan=3>Packet</th>
 	</tr>
