@@ -3,7 +3,7 @@
 ## User and Reference Manual v1.0
 
 ### Abstract
-This document explains the use and the internal architecture of the *OpenSoC Fabric* on-chip network generator, a parameterizable and powerful on-chip network generator for evaluating future large-scape chip multiprocessors and SoCs. *OpenSoC Fabric* leverages a new hardware DSL, Chisel, which contains powerful abstractions provided by its base language, Scala, and generates both software (C++) and hardware (Verilog) models from a single code base. The *OpenSoC Fabric* infrastructure is modeled after existing state-of-the-art simulators, offers large and powerful collections of configuration options, and is open-source with object-oriented design and functional programming to make functionality extension as easy as possible. This manual does not provide a tutorial on Chisel, which is left to online resources dedicated to this purpose. *OpenSoC Fabric* is released open-source under a GPL (TODO check) license, to allow anyone to edit the code and contribute back. Being an open-source project, *OpenSoC Fabric* relies on collaborative effort. For more information, please refer to our [website](http://opensocfabric.lbl.gov/).
+This document explains the use and the internal architecture of the *OpenSoC Fabric* on-chip network generator, a parameterizable and powerful on-chip network generator for evaluating future large-scape chip multiprocessors and SoCs. *OpenSoC Fabric* leverages a new hardware DSL, Chisel, which contains powerful abstractions provided by its base language, Scala, and generates both software (C++) and hardware (Verilog) models from a single code base. The *OpenSoC Fabric* infrastructure is modeled after existing state-of-the-art simulators, offers large and powerful collections of configuration options, and is open-source with object-oriented design and functional programming to make functionality extension as easy as possible. This manual does not provide a tutorial on Chisel, which is left to online resources dedicated to this purpose. *OpenSoC Fabric* is released open-source under a Modified BSD license, to allow anyone to edit the code and contribute back. Being an open-source project, *OpenSoC Fabric* relies on collaborative effort. For more information, please refer to our [website](http://opensocfabric.lbl.gov/).
 
 TODO{table of contents and figures}
 
@@ -73,7 +73,34 @@ Through this process we gained confidence in our ability to quickly generate bot
 an use them for software simulation and hardware emulation with little effort.
 
 For the instantiation figure it would be good to place the relevant part of the code that instantiates the network in the tester. This is to show where its all done and how parameters are passed down.
-![example_instantiation](http://socks.lbl.gov/uploads/ffard/OpenSoC/d7feaf519e/example_instantiation.png)
+
+```scala
+class MyOpenSoCFabric(NumPorts: UInt) extends OpenSoCFabric {
+	val io = new Bundle {
+		val Ports = Vec.fill(NumPorts) (new AXI())
+	}
+	
+	val myInterfaces = Vec.fill(NumPorts){
+		Module (new NetworkInterface(NumPorts))
+	}
+	val myInjectionQs = Vec.fill(NumPorts) {
+		Module (new InjectionQ())
+	}
+	val myTopo = Module( new Topology(NumPorts) )
+	val myEjectionQs = Vec.fill(NumPorts) {
+		Module (new EjectionQ())
+	}
+	for (i <- 0 until NumPorts-1) {
+		io.Ports(i) <> myInterfaces(i).io.AXIPort
+		myInterfaces(i).io.OutChannels <> myInjectionQs(i).io.In
+		myInjectionQs(i).io.Out <> myTopo.io.InChannels(i)
+		myTopo.io.OutChannels(i) <> myEjectionQs(i).io.In
+		myEjectionQs(i).io.Out <> myInterfaces(i).io.InChannels
+	}
+}
+```
+
+<!-- ![example_instantiation](http://socks.lbl.gov/uploads/ffard/OpenSoC/d7feaf519e/example_instantiation.png) -->
 
 ### User Parameters
 
