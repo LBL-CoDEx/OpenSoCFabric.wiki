@@ -4,7 +4,7 @@ TODO
 
 *OpenSoC Fabric* can be downloaded from our [Github] (https://github.com/LBL-CoDEx/OpenSoCFabric) page.  In addition to our scala code, you will first want to install [Chisel.](https://chisel.eecs.berkeley.edu/)  Once Chisel is installed you can navigate to the *hardware/* folder in the OpenSoC git repo.  By default, OpenSoC is configured to a 2x2 Mesh Network with wormhole routing and a concentration of one.  To run a simple random flit injection test with a 100% injection rate simply execute the following command in the *hardware/* folder:
 ```bash
-sbt "run --harnessName OpenSoC_CMeshTester_Random --moduleName OpenSoC_CMesh_Flit"
+$ sbt "run --harnessName OpenSoC_CMeshTester_Random --moduleName OpenSoC_CMesh_Flit"
 ```
 
 By default, OpenSoC will build the C++ model of the network for simulation on your local machine.  Depending on the speed of your machine this test should complete in about a minute.  Once complete, you will find a .vcd file in the *hardware/* folder that is viewable with any vcd viewer (such as [Scansion](http://www.logicpoet.com/scansion/) or [GTKwave.](http://gtkwave.sourceforge.net/))
@@ -13,15 +13,21 @@ If you would prefer a Verilog model, rather than the C++ model, then adding the 
 Currently we have the following tests available:
 * **Random Flit with variable injection rate:** This test will inject flits with a random destination at a controlled injection rate set by the command line argument ```--injRate <Rate>``` where *Rate* is an integer representing the desired injection rate percentage.  An example of this test with a 50% injection rate is:
 
-```sbt "run --harnessName OpenSoC_CMeshTester_Random_VarInjRate --moduleName OpenSoC_CMesh_Flit --injRate 50"```
+```bash
+$ sbt "run --harnessName OpenSoC_CMeshTester_Random_VarInjRate --moduleName OpenSoC_CMesh_Flit --injRate 50"
+```
 
 * **Neighbor Pattern with variable injection rate:** This test will inject flits with a neighboring router as a destination at a controlled injection rate set by the command line argument *--injRate <Rate>* where *Rate* is an integer representing the desired injection rate percentage.  An example of this test with a 50% injection rate is:
 
-```sbt "run --harnessName OpenSoC_CMeshTester_Neighbor_VarInjRate --moduleName OpenSoC_CMesh_Flit --injRate 50"```
+```bash
+$ sbt "run --harnessName OpenSoC_CMeshTester_Neighbor_VarInjRate --moduleName OpenSoC_CMesh_Flit --injRate 50"
+```
 
 * **Random Packet with 100% injection rate:** This test demonstrates OpenSoC's use of packets vs. flits and will inject packets into the network with a random destination.  This test will drive all network ports to saturation. The command line below will run this test:
 
-```sbt "run --harnessName OpenSoC_CMeshTester_Random --moduleName OpenSoC_CMesh"```
+```bash
+$ sbt "run --harnessName OpenSoC_CMeshTester_Random --moduleName OpenSoC_CMesh"
+```
 
 * **Statistics collected from tests:** All of the above tests will generate three .csv files in the *hardware/* folder: channelUtilOut.csv, latency.csv, and routerUtilOut.csv.  These values can be plotted using the included statPlot.py; you will need to have [numPy](http://www.numpy.org/) installed.  Example output plots of flit latencies and router utilization are shown below.  Latencies are collected within the tester while router utilization is collected through the use of a probe *(hardware/src/main/scala/busprobe.scala)* which monitors channel and router utilization.
 
