@@ -40,7 +40,7 @@ This class implements synthesizable hardware to divide packets into the appropri
 
 *Child modules*: InputPacketInterface
 
-####InputToFlit
+#### InputToFlit
 This is an abstract class that takes a data structure as input and generates a collection of flits.
 
 *Child modules*: PacketToFlit: This module takes a packet as parameter and divides it into flits of the appropriate format. It consists of a FSM and a packet queue. It also contains two functions: one to create a body flit and one to create a head flit.
