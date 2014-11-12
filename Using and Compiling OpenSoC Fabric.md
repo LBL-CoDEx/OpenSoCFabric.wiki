@@ -2,8 +2,8 @@
 
 TODO
 
-*OpenSoC Fabric* can be downloaded from our [github] (https://github.com/LBL-CoDEx/OpenSoCFabric) page.  In addition to our scala code, you will first want to install [Chisel.](https://chisel.eecs.berkeley.edu/)  Once Chisel is installed you can navigate to the *hardware/* folder in the OpenSoC git repo.  By default, OpenSoC is configured to a 2x2 Mesh Network with wormhole routing and a concentration of one.  To run a simple random flit injection test with a 100% injection rate simply execute the following command in the *hardware/* folder:
-*sbt "run --harnessName OpenSoC_CMeshTester_Random --moduleName OpenSoC_CMesh_Flit"*
+*OpenSoC Fabric* can be downloaded from our [Github] (https://github.com/LBL-CoDEx/OpenSoCFabric) page.  In addition to our scala code, you will first want to install [Chisel.](https://chisel.eecs.berkeley.edu/)  Once Chisel is installed you can navigate to the *hardware/* folder in the OpenSoC git repo.  By default, OpenSoC is configured to a 2x2 Mesh Network with wormhole routing and a concentration of one.  To run a simple random flit injection test with a 100% injection rate simply execute the following command in the *hardware/* folder:
+```sbt "run --harnessName OpenSoC_CMeshTester_Random --moduleName OpenSoC_CMesh_Flit"
 
 By default, OpenSoC will build the C++ model of the network for simulation on your local machine.  Depending on the speed of your machine this test should complete in about a minute.  Once complete, you will find a .vcd file in the *hardware/* folder that is viewable with any vcd viewer (such as [Scansion](http://www.logicpoet.com/scansion/) or [GTKwave.](http://gtkwave.sourceforge.net/))
 If you would prefer a Verilog model, rather than the C++ model, then adding the *--buildVerilog* command line option will build a verilog model of your network rather than the C++ model.
@@ -41,16 +41,17 @@ an use them for software simulation and hardware emulation with little effort.
 For the instantiation figure it would be good to place the relevant part of the code that instantiates the network in the tester. This is to show where its all done and how parameters are passed down.
 
 ```scala
-class MyOpenSoCFabric(NumPorts: UInt) extends OpenSoCFabric {
+class MyOpenSoCFabric(parms: Parameters) extends OpenSoCFabric(parms) {
+	val numPorts = parms.get[Int]("numPorts")
 	val io = new Bundle {
-		val Ports = Vec.fill(NumPorts) ( new AXI() )
+		val Ports = Vec.fill(numPorts) ( new AXI4(parms) )
 	}
 	
-	val myInterfaces = Vec.fill(NumPorts){ Module ( new NetworkInterface(NumPorts) ) }
-	val myInjectionQs = Vec.fill(NumPorts) { Module ( new InjectionQ() ) }
-	val myTopo = Module( new Topology(NumPorts) )
-	val myEjectionQs = Vec.fill(NumPorts) { Module ( new EjectionQ() ) }
-	for (i <- 0 until NumPorts-1) {
+	val myInterfaces = Vec.fill(numPorts){ Module ( new NetworkInterface(parms) ) }
+	val myInjectionQs = Vec.fill(numPorts) { Module ( new InjectionQ(parms) ) }
+	val myTopo = Module( new Topology(parms) )
+	val myEjectionQs = Vec.fill(numPorts) { Module ( new EjectionQ(parms) ) }
+	for (i <- 0 until numPorts) {
 		io.Ports(i) <> myInterfaces(i).io.AXIPort
 		myInterfaces(i).io.OutChannels <> myInjectionQs(i).io.In
 		myInjectionQs(i).io.Out <> myTopo.io.InChannels(i)
