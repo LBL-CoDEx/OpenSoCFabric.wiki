@@ -1,12 +1,13 @@
 ### User Parameters
 
-This section contains a list of all parameters currently passed down to the top level network module when instantiated in the test harness. The top-level module is the module which instantiates a topology class and the injection/ejection queues. There are currently two options: "OpenSoC_CFlatBfly" to instantiate a flattened butterfly and "OpenSoC_CMesh" for the concentrated mesh. This section is relevant to users who want to configure the network among the existing functionality without editing code. This list does not include parameters that are specific to lower-level modules (such as the arbiter), which are calculated and set by higher-level modules (such as the router).
+This section contains a list of all parameters currently passed down to the top level network module when instantiated in the test harness. The top-level module is the module which instantiates a topology class and the injection/ejection queues. There are currently two options: ```OpenSoC_CFlatBfly``` to instantiate a flattened butterfly and ```OpenSoC_CMesh``` for the concentrated mesh. This section is relevant to users who want to configure the network among the existing functionality without editing code. This list does not include parameters that are specific to lower-level modules (such as the arbiter), which are calculated and set by higher-level modules (such as the router).
 
 * **TopologyDimension**: This is the dimension for the topologies that have this parameter. For example, a 1D mesh would be a single row. A 2D mesh would be a square.
 * **RoutersPerDim**: This is a Scala Vector that should have as many elements as the topology has dimensions. Each field defines the number of routers in that dimension. For example, the first field of this Vector defines the number of routers in the first dimension.
 * **Concentration**: The number of endpoints (injection and ejection queues) that connect to each router.
 * **numVCs**: This sets the number of virtual channels in each input port for the VC router. 
 * **queueDepth**: The queue size of the input buffers in each router.
+
 * **payloadWidth**: The number of bits that carry payload in each non-head flit.
 * **packetWidth**: If you are using the OpenSoC PacketToFlit converter, this controls the width of packets.  It is assumed that packet width is equivalent to the body flit payload width
 * **packetMaxLength**: The maximum number of flits a packet can consist of.
