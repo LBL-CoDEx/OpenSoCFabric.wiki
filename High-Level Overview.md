@@ -9,7 +9,7 @@
 
 OpenSoC Fabric* implements state-of-the-art wormhole flow control using pipelined input-queued routers with and without virtual channels (VCs), and separable allocators with round-robin arbiters. In addition, a mesh and a flattened butterfly topologies are provided that support concentration, each with dimension-order routing (DOR). While we have plans to extend the functionality of this infrastructure, we rely on the contributions of users to make this tool more comprehensive. *OpenSoC Fabric* also includes a test harness (testbench) which generates and injects packets, and also ejects packets from the network. The test harness also defines whether compiling *OpenSoC Fabric* using Chisel will generate C++ or Verilog, as shown in the figure below.
 
-\centerline{\includegraphics[height=2in][Chisel]}
+![Chisel Development Flow](.media/chisel.pngg =250x)
 <!-- ![Chisel Development Flow][Chisel] -->
 
 This manual is organized as follows:
