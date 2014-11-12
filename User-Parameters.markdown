@@ -7,13 +7,11 @@ This section contains a list of all parameters currently passed down to the top 
 * **Concentration**: The number of endpoints (injection and ejection queues) that connect to each router.
 * **numVCs**: This sets the number of virtual channels in each input port for the VC router. 
 * **queueDepth**: The queue size of the input buffers in each router.
-
-TODO: Dave, can you update this with the correct parameters
-* **packetWidth**:
-* **flitWidth**: The bit width of flits. Currently no phits are supported. Therefore, all flits are transmitted over the channel in a single cycle.
+* **payloadWidth**: The number of bits that carry payload in each non-head flit.
+* **packetWidth**: If you are using the OpenSoC PacketToFlit converter, this controls the width of packets.  It is assumed that packet width is equivalent to the body flit payload width
 * **packetMaxLength**: The maximum number of flits a packet can consist of.
 * **packetIDWidth**: The number of bits for the packet ID field in each flit.
 * **flitIDWidth**: The number of bits for the sequence number in each flit. Flit 0 is the head flit of the packet, flit 1 is the first body flit, etc.
 * **packetTypeWidth**: The number of bits for the packet type (e.g., request and reply) field in the head flit.
-* **payloadWidth**: The number of bits that carry payload in each non-head flit.
 * **destCordDim**: The number of coordinates that make up a destination field. For a 2D network, there are two coordinates (X and Y).
+* **InputFlitizer**: This is a pointer to a function which can convert your custom packets to OpenSoC Flits.  We have provided a sample class (PacketToFlit.scala) which will convert our packet format into Flits.
