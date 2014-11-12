@@ -1,11 +1,11 @@
 ### Using and Compiling OpenSoC Fabric
 
-*OpenSoC Fabric* can be cloned from our [Github](https://github.com/LBL-CoDEx/OpenSoCFabric) page. *OpenSoC Fabric* and Chisel require [sbt](http://www.scala-sbt.org/) to run. Once sbt is installed you can navigate to the ```hardware``` folder in the *OpenSoC Fabric* git repository.  By default, *OpenSoC Fabric* is configured to a 2x2 Mesh Network with wormhole routing and a concentration of 1.  To run a simple random flit injection test with a 100% injection rate simply execute the following command in the ```hardware``` folder:
+*OpenSoC Fabric* can be cloned from our [Github](https://github.com/LBL-CoDEx/OpenSoCFabric) page. *OpenSoC Fabric* and Chisel require [sbt](http://www.scala-sbt.org/) to run. Once sbt is installed you can navigate to the root folder in the *OpenSoC Fabric* git repository.  By default, *OpenSoC Fabric* is configured to a 2x2 Mesh Network with wormhole routing and a concentration of 1.  To run a simple random flit injection test with a 100% injection rate simply execute the following command in that folder:
 ```bash
 $ sbt "run --sw true --harnessName OpenSoC_CMeshTester_Random --moduleName OpenSoC_CMesh_Flit"
 ```
 
-By default, *OpenSoC Fabric* will build the C++ model of the network for simulation on your local machine. Depending on the speed of your machine this test should complete in about a minute.  Once complete, you will find a ```.vcd``` file in the ```hardware``` folder that is viewable with any VCD viewer (such as [Scansion](http://www.logicpoet.com/scansion/) or [GTKwave](http://gtkwave.sourceforge.net/).)
+By default, *OpenSoC Fabric* will build the C++ model of the network for simulation on your local machine. Depending on the speed of your machine this test should complete in about a minute.  Once complete, you will find a ```.vcd``` file in the root folder that is viewable with any VCD viewer (such as [Scansion](http://www.logicpoet.com/scansion/) or [GTKwave](http://gtkwave.sourceforge.net/).)
 If you would prefer a Verilog model rather than the C++ model, then changing the ```--sw``` command line flag to ```--hw``` will build a Verilog model of your network rather than the C++ model.
 
 Currently we have the following tests available:
@@ -25,7 +25,7 @@ $ sbt "run --sw true --harnessName OpenSoC_CMeshTester_Random --moduleName OpenS
 ```
 
 #### Statistics Collected From Tests
-All of the above tests will generate three ```.csv``` files in the ```hardware``` folder: ```channelUtilOut.csv```, ```latency.csv```, and ```routerUtilOut.csv```. These values can be plotted using the included statPlot.py; you will need to have [numPy](http://www.numpy.org/) installed. Example output plots of flit latencies and router utilization are shown below. Latencies are collected within the tester while router utilization is collected through the use of a probe ```hardware/src/main/scala/busprobe.scala``` which monitors channel and router utilization.
+All of the above tests will generate three ```.csv``` files in the root folder: ```channelUtilOut.csv```, ```latency.csv```, and ```routerUtilOut.csv```. These values can be plotted using the included statPlot.py; you will need to have [numPy](http://www.numpy.org/) installed. Example output plots of flit latencies and router utilization are shown below. Latencies are collected within the tester while router utilization is collected through the use of a probe ```hardware/src/main/scala/busprobe.scala``` which monitors channel and router utilization.
 
 |   Example Router Utilization                   |   Example Packet Latencies                    |
 |:----------------------------------------------:|:---------------------------------------------:|
