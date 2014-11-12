@@ -7,7 +7,6 @@ This section contains a list of all parameters currently passed down to the top 
 * **Concentration**: The number of endpoints (injection and ejection queues) that connect to each router.
 * **numVCs**: This sets the number of virtual channels in each input port for the VC router. 
 * **queueDepth**: The queue size of the input buffers in each router.
-
 * **payloadWidth**: The number of bits that carry payload in each non-head flit.
 * **packetWidth**: If you are using the OpenSoC PacketToFlit converter, this controls the width of packets.  It is assumed that packet width is equivalent to the body flit payload width
 * **packetMaxLength**: The maximum number of flits a packet can consist of.
