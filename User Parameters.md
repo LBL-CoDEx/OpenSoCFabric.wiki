@@ -13,5 +13,4 @@ This section contains a list of all parameters currently passed down to the top 
 * **packetIDWidth**: The number of bits for the packet ID field in each flit.
 * **flitIDWidth**: The number of bits for the sequence number in each flit. Flit 0 is the head flit of the packet, flit 1 is the first body flit, etc.
 * **packetTypeWidth**: The number of bits for the packet type (e.g., request and reply) field in the head flit.
-* **destCordDim**: The number of coordinates that make up a destination field. For a 2D network, there are two coordinates (X and Y).
 * **InputFlitizer**: This is a pointer to a function which can convert your custom packets to OpenSoC Flits.  We have provided a sample class (PacketToFlit.scala) which will convert our packet format into Flits.
