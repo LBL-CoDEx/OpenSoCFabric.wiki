@@ -1,14 +1,11 @@
 ### High-Level Overview
 
-*OpenSoC Fabric* is an on-chip network generator designed be hierarchical, modular, and high parameterizable. It aims to provide a complete and powerful on-chip network generator with the end goal of using it to design a complete an open-source SoC. *OpenSoC Fabric* consists of a hierarchy of classes, using Scala's object-oriented constructs. Each class (e.g., router) has an abstract definition which includes all the input and output ports as well as functionality common to all child classes. Child classes then define specific attributed and functionality. In addition, the interface between classes is standardized. This way, users wishing to extend or replace modules may easily do so by using principles of object-oriented programming. Each module also takes a list of parameters at the time of instantiation to set numeric values to internal variables. An overview of the hierarchy of classes is shown in figure \ref{figure:hierarchy}. Figure\ref{figure:datapath} is an abstract diagram to show the modules that that flits traverse from the time they enter the network until they exit.
+*OpenSoC Fabric* is an on-chip network generator designed be hierarchical, modular, and high parameterizable. It aims to provide a complete and powerful on-chip network generator with the end goal of using it to design a complete an open-source System-on-Chip (SoC). *OpenSoC Fabric* consists of a hierarchy of modules, using Scala's object-oriented constructs. Each module (e.g., router) has an abstract definition which includes all the input and output ports as well as functionality common to all child classes. Child modules then define specific attributed and functionality. In addition, the interface between modules is standardized. This way, users wishing to extend or replace modules may easily do so by using principles of object-oriented programming. Each module also takes a list of parameters at the time of instantiation to set values to internal variables. An overview of the hierarchy of classes is shown in hierachy tree diagram below. The block diagram below shows the modules that that flits traverse from the time they enter the network until they exit.
 
-![OpenSoC Fabric Hierarchy][OpenSoC-Hierarchy]
+|   OpenSoC Fabric Hierarchy                         |   OpenSoC Fabric Block Diagram                     |
+|:--------------------------------------------------:|:--------------------------------------------------:|
+|   ![OpenSoC Fabric Hierarchy][OpenSoC-Hierarchy]   |   ![OpenSoC Fabric Block Diagram][OpenSoC-Block]   |
 
-<!---
-![Module hierarchy of OpenSoC Fabric. Each module's common attributes and I/O ports are defined in an abstract class. The interface between modules is standardized.\label{figure:hierarchy}](http://socks.lbl.gov/uploads/ffard/OpenSoC/fc03d634c9/hierarchy_diagram.jpg)
--->
-
-![OpenSoC Fabric Block Diagram][OpenSoC-Block]
 
 ![Example 2D 4x4 Mesh Topology][4x4Mesh]
 ![Example 2D 4x4 Flattened Butterfly Topology][4x4FlatBfly]
