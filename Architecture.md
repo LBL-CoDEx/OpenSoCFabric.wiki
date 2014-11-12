@@ -69,11 +69,11 @@ The wormhole router is similar to VCRouter but lacks VCs. As such, it doesn't ha
 
 The topology class also acts as an interface of the network and traffic generation. The topology exposes injection and ejection channels that the top-level module uses to inject and eject traffic. Finally, the topology class may contain some statistics counters.
 
-*Child modules*: CMesh, CFlatFly: The CMesh topology class instantiates a concentrated mesh of any dimension. CFlatFly implements a concentrated flattened butterfly of any dimension. As specified in the "user parameters" section, the routers per dimension in each of the two topologies need not be the same. In other words, the topologies do not have to be square. The CMesh connects every router to its adjacent neighbors, as shown in figure~\ref{figure:mesh}. CFlatFly connects every router to every other router that shares at least one dimension. In the case of a 2D flattened butterfly which is shown in figure~\ref{figure:ffly}, every router connects to every other router in the same row and in the same column.
+*Child modules*: CMesh, CFlatFly: The CMesh topology class instantiates a concentrated mesh of any dimension, while CFlatFly implements a concentrated flattened butterfly of any dimension. As specified in the [[User Parameters]] section, the routers per dimension in each of the two topologies need not be the same. In other words, the topologies do not have to be square. The CMesh connects every router to its adjacent neighbors, as shown in the figure below. CFlatFly connects every router to every other router that shares at least one dimension. In the case of a 2D flattened butterfly which is shown below, every router connects to every other router in the same row and in the same column.
 
-| Mesh | Flattend Butterfly |
-|:----:|:------------------:|
-|![Example 2D 4x4 Mesh Topology][4x4Mesh]|![Example 2D 4x4 Flattened Butterfly Topology][4x4FlatBFly]|
+|   Mesh                                       |   Flattend Butterfly                                            |
+|:--------------------------------------------:|:---------------------------------------------------------------:|
+|   ![Example 2D 4x4 Mesh Topology][4x4Mesh]   |   ![Example 2D 4x4 Flattened Butterfly Topology][4x4FlatBFly]   |
 
 [vcrouter]: media/VCRouter.jpg "VC Router Diagram"
 [4x4Mesh]: media/mesh.png "Example 2D 4x4 Mesh Topology"
