@@ -1,5 +1,6 @@
 1. [[Home]]
 1. [[High-Level Overview]]
+1. [[Using and Compiling OpenSoC Fabric]]
 1. [[User Parameters]]
 1. [[Architecture]]
 1. [[Packet and Flit Format]]
