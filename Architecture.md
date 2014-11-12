@@ -25,29 +25,37 @@ All lower-level modules also include unit testers to aid development of new modu
 
 This section goes into more detail for each specific module:
 
-* **Arbiter**: The arbiter module takes a variable number of requests and grants one of them each cycle to a specific resource. Only a single grant is generated because it is assumed that there is a single resource for which to arbitrate. Arbiters are used as building blocks for some types of allocators. Requests also have a separate lock input that, when asserted, maintains the grant to that requestor.
+#### Arbiter
+The arbiter module takes a variable number of requests and grants one of them each cycle to a specific resource. Only a single grant is generated because it is assumed that there is a single resource for which to arbitrate. Arbiters are used as building blocks for some types of allocators. Requests also have a separate lock input that, when asserted, maintains the grant to that requestor.
 
 *Child modules*: RRarbiter: This implements a round robin arbiter. Once the grant is released from a requestor, the next requestor in order gets priority.
 
-* **Allocator**: The allocator class grants a variable number of resources to a variable number of requestors. Resources can be VCs to implement a VC allocator, or output ports for a switch allocator. Each resource also has an input to specify whether it is eligible (ready) to be allocated. Finally, requestors that previously received a grant may lock the resource such that the allocator does not grant it to another requestor. This is used to ensure that the VC allocator does not grant an output VC to another packet before the previous one is completely transmitted to the output.
+#### Allocator
+The allocator class grants a variable number of resources to a variable number of requestors. Resources can be VCs to implement a VC allocator, or output ports for a switch allocator. Each resource also has an input to specify whether it is eligible (ready) to be allocated. Finally, requestors that previously received a grant may lock the resource such that the allocator does not grant it to another requestor. This is used to ensure that the VC allocator does not grant an output VC to another packet before the previous one is completely transmitted to the output.
 
 *Child modules*: Allocator: Currently, the allocator just takes a constructor to an Arbiter and instantiates them accordingly.
 
-* **InputNetworkInterface**: This class implements synthesizable hardware to divide packets into the appropriate number of flits. It is used with test harnesses that inject packets into the network. It uses an instance of the class "PacketToFlit".
+#### InputNetworkInterface
+This class implements synthesizable hardware to divide packets into the appropriate number of flits. It is used with test harnesses that inject packets into the network. It uses an instance of the class "PacketToFlit".
 
 *Child modules*: InputPacketInterface
 
-* **InputToFlit**: This is an abstract class that takes a data structure as input and generates a collection of flits.
+####InputToFlit
+This is an abstract class that takes a data structure as input and generates a collection of flits.
 
 *Child modules*: PacketToFlit: This module takes a packet as parameter and divides it into flits of the appropriate format. It consists of a FSM and a packet queue. It also contains two functions: one to create a body flit and one to create a head flit.
 
-* **InjectionChannelQ**: This module implements an injection queue which receives flits from the network endpoints (traffic sources) and injects them to the attached router respecting credits. The queue has a single produces and a single consumer. Flits are sent to the consumer when credits are available.
+#### InjectionChannelQ
+This module implements an injection queue which receives flits from the network endpoints (traffic sources) and injects them to the attached router respecting credits. The queue has a single produces and a single consumer. Flits are sent to the consumer when credits are available.
 
-* **RouterRegFile**: This implements a register file used by the router to store head flit information to perform allocation and routing while the head flit itself resides in the input queue.
+#### RouterRegFile
+This implements a register file used by the router to store head flit information to perform allocation and routing while the head flit itself resides in the input queue.
 
-* **Switch**: Implements a mux-based crossbar of variable inputs and outputs.
+#### Switch
+Implements a mux-based crossbar of variable inputs and outputs.
 
-* **Router/VCRouter**: The router abstract class only defines the set of input and output flit channels that all routers must take.
+#### Router/VCRouter
+The router abstract class only defines the set of input and output flit channels that all routers must take.
 
 *Child modules*: WormholeRouter, VCRouter. A diagram of the VC router is shown below. The red injection and ejection queues are at the network boundaries and thus not inside the router. Incoming flits are stored in input queues. Input queues are divided per VC. Each input VC queue stores state for the flit at its head with the pipeline stage it is currently in, as well as the chosen output and range of eligible VCs provided by the routing function (there is one routing function instance per input VC).
 
@@ -61,11 +69,13 @@ Currently, once packets reach the head of their input VCs they spend one cycle t
 
 The wormhole router is similar to VCRouter but lacks VCs. As such, it doesn't have the VC allocation pipeline stage.
 
-* **RoutingFunction**: A routing function receives the necessary information from a head flit (because that contains the destination information) and returns a range of eligible output ports and output VCs for the packet the head flit belongs to. Routing is performed only for the head flit of a packet since body flits follow the same route.
+#### RoutingFunction
+A routing function receives the necessary information from a head flit (because that contains the destination information) and returns a range of eligible output ports and output VCs for the packet the head flit belongs to. Routing is performed only for the head flit of a packet since body flits follow the same route.
 
 *Child modules*: CMeshDOR, CFlatBflyDOR. Each child class is specific to a topology. CMeshDOR implements dimension-order routing for the concentrated mesh. CFlatBFlyDOR implements dimension-order routing for the flattened butterfly. Dimension-order routing exhausts all hops in one dimension before switching to the next. In a 2D mesh, this means a packet will perform all of its hops in the X dimension before taking hops in Y. Because this routing is inherently deadlock free because it prevents cyclic dependencies, packets are eligible for all VCs regardless of type.
 
-* **Topology**: The topology class contains all routers and channels, and is responsible for connecting routers and channels correctly. Every topology contains a convention the routing function for that topology must be aware of. That's because output channels are stored in a vector inside each router. Therefore, if the channel with the lowest index connects to the local endpoint (ejects from the network), the routing function must be aware of that convention. Our current topologies connect injection/ejection channels to the lowest index input and output ports. The rest of the identifiers are assigned in dimension order, starting from positive directions. For example, the output channel that connects to a router with a greater X dimension (e.g., from router 0,0 to 1,0) has an index of 2 in the vector, the output channel that connects to a router with a lower X has an index of 3, etc.
+#### Topology
+The topology class contains all routers and channels, and is responsible for connecting routers and channels correctly. Every topology contains a convention the routing function for that topology must be aware of. That's because output channels are stored in a vector inside each router. Therefore, if the channel with the lowest index connects to the local endpoint (ejects from the network), the routing function must be aware of that convention. Our current topologies connect injection/ejection channels to the lowest index input and output ports. The rest of the identifiers are assigned in dimension order, starting from positive directions. For example, the output channel that connects to a router with a greater X dimension (e.g., from router 0,0 to 1,0) has an index of 2 in the vector, the output channel that connects to a router with a lower X has an index of 3, etc.
 
 The topology class also acts as an interface of the network and traffic generation. The topology exposes injection and ejection channels that the top-level module uses to inject and eject traffic. Finally, the topology class may contain some statistics counters.
 
