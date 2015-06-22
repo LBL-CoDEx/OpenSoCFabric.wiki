@@ -19,6 +19,20 @@ $ sbt "run --sw true --harnessName OpenSoC_CMeshTester_Random_VarInjRate --modul
 $ sbt "run --sw true --harnessName OpenSoC_CMesh_NeighborTester_VarInjRate --moduleName OpenSoC_CMesh_Flit --injRate 50"
 ```
 
+* **Tornado Pattern with variable injection rate:** This test will inject flits using the tornado test pattern and using an injection rate set by the command line argument ```--injRate <Rate>``` where *Rate* is an integer representing the desired injection rate percentage. An example of this test with a 50% injection rate is:
+```bash
+$ sbt "run --sw true --harnessName OpenSoC_CMesh_NeighborTester_VarInjRate --moduleName OpenSoC_CMesh_Flit --injRate 50"
+```
+
+* **Bitreverse Pattern with variable injection rate:** This test will inject flits using the Bit Reverse test pattern and using an injection rate set by the command line argument ```--injRate <Rate>``` where *Rate* is an integer representing the desired injection rate percentage. An example of this test with a 50% injection rate is:
+```bash
+$ sbt "run --sw true --harnessName OpenSoC_CMesh_BitReverseTester_VarInjRate --moduleName OpenSoC_CMesh_Flit --injRate 50"
+```
+* **Transpose Pattern with variable injection rate:** This test will inject flits using the Transpose test pattern and using an injection rate set by the command line argument ```--injRate <Rate>``` where *Rate* is an integer representing the desired injection rate percentage. An example of this test with a 50% injection rate is:
+```bash
+$ sbt "run --sw true --harnessName OpenSoC_CMesh_TransposeTester_VarInjRate --moduleName OpenSoC_CMesh_Flit --injRate 50"
+```
+
 * **Random Packet with 100% injection rate:** This test demonstrates OpenSoC's use of packets versus flits and will inject packets into the network with a random destination. This test will drive all network ports to saturation. The command line below will run this test:
 ```bash
 $ sbt "run --sw true --harnessName OpenSoC_CMeshTester_Random_Packet --moduleName OpenSoC_CMesh"
