@@ -2,7 +2,7 @@
 
 *OpenSoC Fabric* can be cloned from our [Github](https://github.com/LBL-CoDEx/OpenSoCFabric) page. *OpenSoC Fabric* and Chisel require [sbt](http://www.scala-sbt.org/) to run. Once sbt is installed you can navigate to the root folder in the *OpenSoC Fabric* git repository.  By default, *OpenSoC Fabric* is configured to a 2x2 Mesh Network with virtual channel routing and a concentration of 1.  To run a simple random flit injection test with a 100% injection rate simply execute the following command in that folder:
 ```bash
-$ sbt "run --sw true --harnessName OpenSoC_CMeshTester_Random --moduleName OpenSoC_CMesh_Flit"
+$ sbt "run --sw true --harnessName OpenSoC_CMeshTester_Random_VarInjRate --moduleName OpenSoC_CMesh_Flit"
 ```
 
 By default, *OpenSoC Fabric* will build the C++ model of the network for simulation on your local machine. Depending on the speed of your machine this test should complete in about a minute.  Once complete, you will find a ```.vcd``` file in the root folder that is viewable with any VCD viewer (such as [Scansion](http://www.logicpoet.com/scansion/) or [GTKwave](http://gtkwave.sourceforge.net/).)
@@ -16,12 +16,12 @@ $ sbt "run --sw true --harnessName OpenSoC_CMeshTester_Random_VarInjRate --modul
 
 * **Neighbor Pattern with variable injection rate:** This test will inject flits with a neighboring router as a destination at a controlled injection rate set by the command line argument ```--injRate <Rate>``` where *Rate* is an integer representing the desired injection rate percentage. An example of this test with a 50% injection rate is:
 ```bash
-$ sbt "run --sw true --harnessName OpenSoC_CMeshTester_Neighbor_VarInjRate --moduleName OpenSoC_CMesh_Flit --injRate 50"
+$ sbt "run --sw true --harnessName OpenSoC_CMesh_NeighborTester_VarInjRate --moduleName OpenSoC_CMesh_Flit --injRate 50"
 ```
 
 * **Random Packet with 100% injection rate:** This test demonstrates OpenSoC's use of packets versus flits and will inject packets into the network with a random destination. This test will drive all network ports to saturation. The command line below will run this test:
 ```bash
-$ sbt "run --sw true --harnessName OpenSoC_CMeshTester_Random --moduleName OpenSoC_CMesh"
+$ sbt "run --sw true --harnessName OpenSoC_CMeshTester_Random_Packet --moduleName OpenSoC_CMesh"
 ```
 
 We also provide the following commandline arguments for easier parameterization:
