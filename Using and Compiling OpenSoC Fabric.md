@@ -1,6 +1,6 @@
 ### Using and Compiling OpenSoC Fabric
 
-*OpenSoC Fabric* can be cloned from our [Github](https://github.com/LBL-CoDEx/OpenSoCFabric) page. *OpenSoC Fabric* and Chisel require [sbt](http://www.scala-sbt.org/) to run. Once sbt is installed you can navigate to the root folder in the *OpenSoC Fabric* git repository.  By default, *OpenSoC Fabric* is configured to a 2x2 Mesh Network with wormhole routing and a concentration of 1.  To run a simple random flit injection test with a 100% injection rate simply execute the following command in that folder:
+*OpenSoC Fabric* can be cloned from our [Github](https://github.com/LBL-CoDEx/OpenSoCFabric) page. *OpenSoC Fabric* and Chisel require [sbt](http://www.scala-sbt.org/) to run. Once sbt is installed you can navigate to the root folder in the *OpenSoC Fabric* git repository.  By default, *OpenSoC Fabric* is configured to a 2x2 Mesh Network with virtual channel routing and a concentration of 1.  To run a simple random flit injection test with a 100% injection rate simply execute the following command in that folder:
 ```bash
 $ sbt "run --sw true --harnessName OpenSoC_CMeshTester_Random --moduleName OpenSoC_CMesh_Flit"
 ```
@@ -23,6 +23,12 @@ $ sbt "run --sw true --harnessName OpenSoC_CMeshTester_Neighbor_VarInjRate --mod
 ```bash
 $ sbt "run --sw true --harnessName OpenSoC_CMeshTester_Random --moduleName OpenSoC_CMesh"
 ```
+
+We also provide the following commandline arguments for easier parameterization:
+|   Argument       |   Parameter                     |
+|:----------------:|:-------------------------------:|
+|   ```--C n```    |   Concentration (where n > 0)   |
+
 
 #### Statistics Collected From Tests
 All of the above tests will generate three ```.csv``` files in the root folder: ```channelUtilOut.csv```, ```latency.csv```, and ```routerUtilOut.csv```. These values can be plotted using the included statPlot.py; you will need to have [numPy](http://www.numpy.org/) installed. Example output plots of flit latencies and router utilization are shown below. Latencies are collected within the tester while router utilization is collected through the use of a probe ```hardware/src/main/scala/busprobe.scala``` which monitors channel and router utilization.
