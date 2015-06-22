@@ -40,18 +40,18 @@ $ sbt "run --sw true --harnessName OpenSoC_CMeshTester_Random_Packet --moduleNam
 
 The following is a list of all valid command line arguments:
 
-| Argument                   | Description                                                      |
-| :------------------------: | :--------------------------------------------------------------: |
-| ```--Dim N```              | Dimension of the network (N > 1)                                 |
-| ```--K X,Y,...```          | Size of the network in each dimension (X,Y,... > 1)              |
-| ```--C N```                | Concentration of each network port (N > 0)                       |
-| ```--numVCs N```           | Number of Virtual Channels in the network (N > 1)                |
-| ```--hw true```            | Generate Verilog (DO NOT USE WITH SW FLAG)                       |
-| ```--sw true```            | Generate C++ (DO NOT USE WITH HW FLAG)                           |
-| ```--injRate N```          | SW Only: Injection rate of packet insertion (N is between 0-100) |
-| ```--packetCount N```      | SW Only: Number of packets to inject per network port (N > 1)    |
-| ```--harnessName NAME```   | SW Only: Test harness to run for a given module                  |
-| ```--moduleName NAME```    | Module of the network to run/generate                            |
+| Argument                   | Description                                                        |
+| :------------------------- | :----------------------------------------------------------------- |
+| ```--Dim N```              | Dimension of the network (N > 1)                                   |
+| ```--K X,Y,...```          | Size of the network in each dimension (X,Y,... > 1)                |
+| ```--C N```                | Concentration of each network port (N > 0)                         |
+| ```--numVCs N```           | Number of Virtual Channels in the network (N > 1)                  |
+| ```--hw true```            | Generate Verilog (*DO NOT USE WITH SW FLAG*)                       |
+| ```--sw true```            | Generate C++ (*DO NOT USE WITH HW FLAG*)                           |
+| ```--moduleName NAME```    | Module of the network to run/generate                              |
+| ```--harnessName NAME```   | Test harness to run for a given module                             |
+| ```--injRate N```          | *SW Only*: Injection rate of packet insertion (N is between 0-100) |
+| ```--packetCount N```      | *SW Only*: Number of packets to inject per network port (N > 1)    |
 
 #### Statistics Collected From Tests
 All of the above tests will generate three ```.csv``` files in the root folder: ```channelUtilOut.csv```, ```latency.csv```, and ```routerUtilOut.csv```. These values can be plotted using the included statPlot.py; you will need to have [numPy](http://www.numpy.org/) installed. Example output plots of flit latencies and router utilization are shown below. Latencies are collected within the tester while router utilization is collected through the use of a probe ```hardware/src/main/scala/busprobe.scala``` which monitors channel and router utilization.
