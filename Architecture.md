@@ -85,6 +85,6 @@ The topology class also acts as an interface of the network and traffic generati
 |:--------------------------------------------:|:---------------------------------------------------------------:|
 |   ![Example 2D 4x4 Mesh Topology][4x4Mesh]   |   ![Example 2D 4x4 Flattened Butterfly Topology][4x4FlatBFly]   |
 
-[vcrouter]: media/VCRouter.jpg "VC Router Diagram"
+[vcrouter]: media/VCRouter2.png "VC Router Diagram"
 [4x4Mesh]: media/mesh.png "Example 2D 4x4 Mesh Topology"
 [4x4FlatBFly]: media/flfy.png "Example 2D 4x4 Flattened Butterfly Topology"
