@@ -21,7 +21,7 @@ $ sbt "run --sw true --harnessName OpenSoC_CMesh_NeighborTester_VarInjRate --mod
 
 * **Tornado Pattern with variable injection rate:** This test will inject flits using the tornado test pattern and using an injection rate set by the command line argument ```--injRate <Rate>``` where *Rate* is an integer representing the desired injection rate percentage. An example of this test with a 50% injection rate is:
 ```bash
-$ sbt "run --sw true --harnessName OpenSoC_CMesh_NeighborTester_VarInjRate --moduleName OpenSoC_CMesh_Flit --injRate 50"
+$ sbt "run --sw true --harnessName OpenSoC_CMesh_TornadoTester_VarInjRate --moduleName OpenSoC_CMesh_Flit --injRate 50"
 ```
 
 * **Bitreverse Pattern with variable injection rate:** This test will inject flits using the Bit Reverse test pattern and using an injection rate set by the command line argument ```--injRate <Rate>``` where *Rate* is an integer representing the desired injection rate percentage. An example of this test with a 50% injection rate is:
